@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/data/services";
+import HorizontalRail from "./HorizontalRail";
 
 export default function ServicesGrid() {
   return (
     <section
       id="solutions"
+      aria-labelledby="solutions-title"
       className="bg-[#F6F8FB] py-14 lg:py-20"
     >
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
@@ -15,7 +17,7 @@ export default function ServicesGrid() {
               Sourcing & import
             </div>
 
-            <h2 className="mt-4 max-w-[760px] text-[36px] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] sm:text-[44px] lg:text-[48px]">
+            <h2 id="solutions-title" className="mt-4 max-w-[760px] text-[36px] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] sm:text-[44px] lg:text-[48px]">
               Des solutions pour chaque étape
               <span className="text-[#176BFF]">
                 {" "}
@@ -31,7 +33,7 @@ export default function ServicesGrid() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <HorizontalRail id="services-cards" label="Sourcing et import" variant="services">
           {services.map((service) => (
             <Link
               key={service.slug}
@@ -136,7 +138,7 @@ export default function ServicesGrid() {
               </div>
             </Link>
           ))}
-        </div>
+        </HorizontalRail>
       </div>
     </section >
   );

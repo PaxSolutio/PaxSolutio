@@ -1,3 +1,8 @@
+"use client";
+
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import styles from "./ProcessTimeline.module.css";
+
 const steps = [
   {
     number: "01",
@@ -50,8 +55,39 @@ const steps = [
 ];
 
 export default function ProcessTimeline() {
+  const [selected, setSelected] = useState(0);
+  const [enhanced, setEnhanced] = useState(false);
+  const track = useRef<HTMLDivElement>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  useEffect(() => { setEnhanced(true); }, []);
+  useEffect(() => {
+    const el = track.current;
+    const tab = tabs.current[selected];
+    if (!el || !tab) return;
+    const container = el.getBoundingClientRect();
+    const item = tab.getBoundingClientRect();
+    // Only scroll this rail. scrollIntoView would also move the whole page.
+    if (item.left < container.left + 6 || item.right > container.right - 6) {
+      el.scrollTo({ left: el.scrollLeft + item.left - container.left - 6,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    }
+  }, [selected, enhanced]);
+  function onTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight": next = (index + 1) % steps.length; break;
+      case "ArrowLeft": next = (index - 1 + steps.length) % steps.length; break;
+      case "Home": next = 0; break;
+      case "End": next = steps.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setSelected(next);
+    tabs.current[next]?.focus({ preventScroll: true });
+  }
   return (
-    <section className="bg-white py-14 lg:py-24">
+    <section id="methode" aria-labelledby="methode-title" className="bg-white py-14 lg:py-24">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         {/* INTRODUCTION */}
         <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-center">
@@ -60,7 +96,7 @@ export default function ProcessTimeline() {
               Notre méthode
             </div>
 
-            <h2 className="mt-4 max-w-[720px] [overflow-wrap:anywhere] text-[36px] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] sm:text-[44px] lg:text-[48px]">
+            <h2 id="methode-title" className="mt-4 max-w-[720px] [overflow-wrap:anywhere] text-[36px] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] sm:text-[44px] lg:text-[48px]">
               Du besoin initial
               <span className="text-[#176BFF]">
                 {" "}
@@ -76,56 +112,23 @@ export default function ProcessTimeline() {
           </p>
         </div>
 
-        {/* TIMELINE */}
-        <div className="relative mt-12">
-          <div className="absolute left-[18px] top-4 h-[calc(100%-32px)] w-px bg-[#DDE5EE] lg:left-0 lg:top-[22px] lg:h-px lg:w-full" />
-
-          <div className="relative grid gap-8 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-12">
-            {steps.map((step) => (
-              <div
-                key={step.number}
-                className="group relative pl-14 transition duration-300 lg:pl-0"
-              >
-                <div className="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full border-4 border-white bg-[#176BFF] text-[10px] font-black text-white shadow-sm transition duration-300 group-hover:scale-110 group-hover:shadow-[0_8px_22px_rgba(23,107,255,0.28)] lg:relative lg:z-10 lg:h-11 lg:w-11">
-                  {step.number}
-                </div>
-
-                <div className="lg:mt-5">
-                  <h3 className="text-lg font-extrabold tracking-[-0.025em] text-[#071B33] transition duration-300 group-hover:text-[#176BFF]">
-                    {step.title}
-                  </h3>
-
-                  <p className="mt-2 max-w-[250px] text-sm leading-6 text-[#657386] transition duration-300 group-hover:text-[#4D5E73]">
-                    {step.description}
-                  </p>
-                </div>
-              </div>
-            ))}
+        <div className={styles.timeline}>
+          <div className={styles.toolbar} hidden={!enhanced}>
+            <p className={styles.hint}>8 étapes · Sélectionnez une étape</p>
+            <div className={styles.controls}>
+              <button type="button" className={styles.arrow} aria-label="Méthode : étape précédente" aria-controls="methode-panels" disabled={selected===0} onClick={()=>setSelected(selected-1)}><span aria-hidden="true">←</span></button>
+              <button type="button" className={styles.arrow} aria-label="Méthode : étape suivante" aria-controls="methode-panels" disabled={selected===steps.length-1} onClick={()=>setSelected(selected+1)}><span aria-hidden="true">→</span></button>
+            </div>
           </div>
-        </div>
-
-        {/* RÉSUMÉ */}
-        <div className="mt-14 rounded-[24px] border border-[#DDE5EE] bg-[#F6F8FB] px-6 py-5">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#52647B]">
-            <span>Brief</span>
-            <span className="text-[#A6B2C1]">→</span>
-
-            <span>Recherche</span>
-            <span className="text-[#A6B2C1]">→</span>
-
-            <span>Sélection</span>
-            <span className="text-[#A6B2C1]">→</span>
-
-            <span>Échantillon</span>
-            <span className="text-[#A6B2C1]">→</span>
-
-            <span>Production</span>
-            <span className="text-[#A6B2C1]">→</span>
-
-            <span>Contrôle</span>
-            <span className="text-[#A6B2C1]">→</span>
-
-            <span>Transport</span>
+          <div ref={track} role="tablist" aria-label="Les huit étapes de notre méthode" aria-orientation="horizontal" className={styles.tabs} hidden={!enhanced}>
+            {steps.map((step,index)=><button key={step.number} ref={el=>{tabs.current[index]=el;}} type="button" id={`methode-tab-${index}`} role="tab" aria-selected={selected===index} aria-controls={`methode-panel-${index}`} tabIndex={selected===index?0:-1} className={styles.tab} onClick={()=>setSelected(index)} onKeyDown={event=>onTabKey(event,index)}>
+              <span className={styles.number}>{step.number}</span><span className={styles.title}>{step.title}</span>
+            </button>)}
+          </div>
+          <div id="methode-panels" className={styles.panels} data-enhanced={enhanced}>
+            {steps.map((step,index)=><div key={step.number} id={`methode-panel-${index}`} role={enhanced?"tabpanel":undefined} aria-labelledby={enhanced?`methode-tab-${index}`:undefined} hidden={enhanced&&selected!==index} tabIndex={enhanced?0:undefined} className={styles.panel}>
+              <h3><span>{step.number}</span>{step.title}</h3><p>{step.description}</p>
+            </div>)}
           </div>
         </div>
       </div>
