@@ -53,7 +53,7 @@ export default function LogisticsSection() {
                 Logistique internationale
               </div>
 
-              <h2 className="mt-4 max-w-[590px] text-[36px] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] sm:text-[44px] lg:text-[48px]">
+              <h2 className="mt-4 max-w-[590px] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] text-[34px] sm:text-[42px] lg:text-[48px]">
                 Connectez votre sourcing
                 <span className="text-[#176BFF]">
                   {" "}

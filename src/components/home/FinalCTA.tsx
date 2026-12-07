@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function FinalCTA() {
   return (
     <section className="bg-white px-6 py-14 lg:px-10 lg:py-24">
-      <div className="mx-auto max-w-[1320px]">
+      <div className="mx-auto max-w-[1200px]">
         <div className="overflow-hidden rounded-[36px] bg-[#071B33] px-7 py-14 text-white sm:px-12 lg:px-16 lg:py-16">
           <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
             {/* TEXTE */}
@@ -12,7 +12,7 @@ export default function FinalCTA() {
                 Votre prochain projet
               </div>
 
-              <h2 className="max-w-[780px] text-[38px] font-extrabold leading-[1.06] tracking-[-0.05em] sm:text-[48px] lg:text-[56px]">
+              <h2 className="max-w-[780px] font-extrabold leading-[1.06] tracking-[-0.05em] text-[34px] sm:text-[42px] lg:text-[48px]">
                 Vous avez une idée.
                 <br />
                 <span className="text-[#75A8FF]">

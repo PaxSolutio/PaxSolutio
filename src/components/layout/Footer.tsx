@@ -11,7 +11,7 @@ export default function Footer({
   return (
     <>
     <footer className="bg-[#071B33] text-white">
-      <div className="mx-auto max-w-[1320px] px-6 pb-28 pt-20 lg:px-10 lg:pb-28 lg:pt-24 xl:py-24">
+      <div className="mx-auto max-w-[1280px] px-6 pb-28 pt-20 lg:px-10 lg:pb-28 lg:pt-24 xl:py-24">
         <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-[1.4fr_0.85fr_0.85fr_0.85fr]">
           {/* MARQUE */}
 

@@ -139,7 +139,7 @@ export default function ProjectForm() {
       id="project"
       className="bg-[#F6F8FB] py-16 lg:py-20 xl:py-32"
     >
-      <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         <div className="overflow-hidden rounded-[36px] border border-[#E1E8F0] bg-white shadow-[0_25px_80px_rgba(7,27,51,0.06)]">
           <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
             <div className="bg-[#071B33] p-8 text-white sm:p-10 lg:p-12">

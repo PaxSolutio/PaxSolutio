@@ -109,7 +109,7 @@ export default function CredibilitySection() {
                             Présence & réseau
                         </div>
 
-                        <h2 className="mt-4 max-w-[520px] text-[34px] font-extrabold leading-[1.05] tracking-[-0.045em] text-[#071B33] sm:text-[42px]">
+                        <h2 className="mt-4 max-w-[520px] font-extrabold leading-[1.05] tracking-[-0.045em] text-[#071B33] text-[34px] sm:text-[42px] lg:text-[48px]">
                             Le sourcing se
                             construit{" "}
                             <span className="text-[#176BFF]">

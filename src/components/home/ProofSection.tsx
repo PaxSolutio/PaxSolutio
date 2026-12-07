@@ -15,12 +15,12 @@ import {
 export default function ProofSection() {
   return (
     <section className="bg-white py-14 lg:py-20">
-      <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#176BFF]">
           Nos engagements
         </p>
 
-        <h2 className="mt-3 max-w-[760px] text-[32px] font-extrabold leading-[1.1] tracking-[-0.045em] text-[#071B33] sm:text-[42px]">
+        <h2 className="mt-3 max-w-[760px] font-extrabold leading-[1.1] tracking-[-0.045em] text-[#071B33] text-[34px] sm:text-[42px] lg:text-[48px]">
           Acheter en direct, sans prendre de risque.
         </h2>
 

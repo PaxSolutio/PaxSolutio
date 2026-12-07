@@ -33,7 +33,7 @@ const reportItems = ["Photos", "Quantités", "Finitions", "Packaging"];
 export default function QualitySection() {
   return (
     <section className="bg-white py-14 lg:py-16 xl:py-24">
-      <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         {/* INTRO */}
         <div className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-end">
           <div>
@@ -41,7 +41,7 @@ export default function QualitySection() {
               Contrôle qualité en Chine
             </div>
 
-            <h2 className="max-w-[760px] text-[38px] font-extrabold leading-[1.08] tracking-[-0.045em] text-[#071B33] sm:text-[48px] lg:text-[54px]">
+            <h2 className="max-w-[760px] font-extrabold leading-[1.08] tracking-[-0.045em] text-[#071B33] text-[34px] sm:text-[42px] lg:text-[48px]">
               Vérifiez avant que la marchandise
               <span className="text-[#176BFF]"> ne quitte la Chine.</span>
             </h2>

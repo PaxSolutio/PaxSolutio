@@ -54,7 +54,7 @@ export default function MachineLandingPage({
       <section className="relative overflow-hidden bg-white pb-14 pt-[150px] lg:pb-20 lg:pt-[170px]">
         <div className="absolute right-[-200px] top-[-140px] h-[600px] w-[600px] rounded-full bg-[#FFF4E2] opacity-70 blur-[50px]" />
 
-        <div className="relative mx-auto grid max-w-[1320px] items-center gap-12 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-10">
+        <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-10">
           <div>
             <nav aria-label="Fil d'Ariane" className="mb-6 text-xs font-bold text-[#8090A3]">
               <Link href="/" className="hover:text-[#176BFF]">Accueil</Link>
@@ -145,9 +145,9 @@ export default function MachineLandingPage({
 
       {/* GAMME */}
       <section className="border-t border-[#E8EDF4] bg-[#F6F8FB] py-16 lg:py-20">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-[32px] font-extrabold tracking-[-0.045em] text-[#071B33] sm:text-[42px]">
+            <h2 className="text-[34px] font-extrabold tracking-[-0.045em] text-[#071B33] sm:text-[42px] lg:text-[48px]">
               {category.modelsTitle}
             </h2>
             <a href="#devis" className="text-sm font-extrabold text-[#176BFF]">
@@ -224,11 +224,11 @@ export default function MachineLandingPage({
 
       {/* POURQUOI PAXSOLUTIO */}
       <section className="bg-white py-16 lg:py-20">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#E39B2D]">
             Pourquoi PaxSolutio
           </p>
-          <h2 className="mt-3 max-w-[760px] text-[32px] font-extrabold leading-[1.1] tracking-[-0.045em] text-[#071B33] sm:text-[42px]">
+          <h2 className="mt-3 max-w-[760px] text-[34px] font-extrabold leading-[1.1] tracking-[-0.045em] text-[#071B33] sm:text-[42px] lg:text-[48px]">
             Le prix de l&apos;import direct, la sécurité d&apos;un distributeur.
           </h2>
 
@@ -264,14 +264,14 @@ export default function MachineLandingPage({
 
       {/* DEVIS */}
       <section id="devis" className="scroll-mt-28 bg-[#F6F8FB] py-16 lg:py-20">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
           <div className="overflow-hidden rounded-[32px] border border-[#E1E8F0] bg-white shadow-[0_25px_80px_rgba(7,27,51,0.06)]">
             <div className="grid lg:grid-cols-[0.8fr_1.2fr]">
               <div className="bg-[#071B33] p-8 text-white sm:p-10">
                 <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#75A8FF]">
                   Devis gratuit
                 </p>
-                <h2 className="mt-4 text-[30px] font-extrabold leading-[1.1] tracking-[-0.045em] sm:text-[38px]">
+                <h2 className="mt-4 text-[34px] font-extrabold leading-[1.1] tracking-[-0.045em] sm:text-[42px] lg:text-[48px]">
                   Votre devis et le catalogue 2026.
                 </h2>
                 <p className="mt-4 text-sm leading-7 text-white/60">
@@ -318,7 +318,7 @@ export default function MachineLandingPage({
       {/* FAQ */}
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-[900px] px-6 lg:px-10">
-          <h2 className="text-[30px] font-extrabold tracking-[-0.045em] text-[#071B33] sm:text-[38px]">
+          <h2 className="text-[34px] font-extrabold tracking-[-0.045em] text-[#071B33] sm:text-[42px] lg:text-[48px]">
             Questions fréquentes
           </h2>
           <div className="mt-8 divide-y divide-[#E8EDF4] border-y border-[#E8EDF4]">

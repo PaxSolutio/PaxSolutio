@@ -45,7 +45,7 @@ export default function ValueProposition() {
               Une approche intégrée
             </div>
 
-            <h2 className="mt-4 text-[36px] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] sm:text-[44px] lg:text-[48px]">
+            <h2 className="mt-4 font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] text-[34px] sm:text-[42px] lg:text-[48px]">
               Du fournisseur au transport,
               <span className="text-[#176BFF]">
                 {" "}

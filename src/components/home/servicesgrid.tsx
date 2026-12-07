@@ -17,7 +17,7 @@ export default function ServicesGrid() {
               Sourcing & import
             </div>
 
-            <h2 id="solutions-title" className="mt-4 max-w-[760px] text-[36px] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] sm:text-[44px] lg:text-[48px]">
+            <h2 id="solutions-title" className="mt-4 max-w-[760px] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] text-[34px] sm:text-[42px] lg:text-[48px]">
               Des solutions pour chaque étape
               <span className="text-[#176BFF]">
                 {" "}

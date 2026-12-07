@@ -38,7 +38,7 @@ export default function EnginsPage() {
       <section className="relative overflow-hidden bg-white pb-14 pt-[150px] lg:pb-16 lg:pt-[170px]">
         <div className="absolute right-[-200px] top-[-140px] h-[600px] w-[600px] rounded-full bg-[#FFF4E2] opacity-70 blur-[50px]" />
 
-        <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
+        <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10">
           <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#F2D9AE] bg-[#FFF8EC] px-4 py-2">
             <span className="h-2 w-2 rounded-full bg-[#E39B2D]" />
             <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8A5A12]">
@@ -114,7 +114,7 @@ export default function EnginsPage() {
       </section>
 
       <section className="border-t border-[#E8EDF4] bg-[#F6F8FB] py-16">
-        <div className="mx-auto grid max-w-[1320px] gap-5 px-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-10">
+        <div className="mx-auto grid max-w-[1280px] gap-5 px-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-10">
           {machineAdvantages.map((advantage) => (
             <div key={advantage.title} className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
               <h3 className="text-base font-extrabold text-[#071B33]">{advantage.title}</h3>
@@ -129,7 +129,7 @@ export default function EnginsPage() {
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#E39B2D]">
             Devis gratuit
           </p>
-          <h2 className="mt-3 text-[30px] font-extrabold leading-[1.1] tracking-[-0.045em] text-[#071B33] sm:text-[40px]">
+          <h2 className="mt-3 text-[34px] font-extrabold leading-[1.1] tracking-[-0.045em] text-[#071B33] sm:text-[42px] lg:text-[48px]">
             Votre devis et le catalogue 2026.
           </h2>
           <p className="mt-3 text-sm leading-7 text-[#657386]">
