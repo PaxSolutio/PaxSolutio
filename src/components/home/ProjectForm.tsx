@@ -5,6 +5,10 @@ import { submitLead } from "@/lib/leads/submitLead";
 
 const projectTypes = [
   {
+    value: "machine",
+    label: "Acheter un engin / une machine",
+  },
+  {
     value: "supplier",
     label: "Trouver un fournisseur",
   },
@@ -95,6 +99,8 @@ export default function ProjectForm() {
         type: leadType,
 
         name: form.get("name")?.toString(),
+
+        phone: form.get("phone")?.toString(),
 
         email:
           form.get("email")?.toString() || "",
@@ -376,9 +382,23 @@ export default function ProjectForm() {
                       <input
                         name="product"
                         type="text"
-                        placeholder="Produit / service recherché"
+                        placeholder={
+                          projectType === "machine"
+                            ? "Machine recherchée (ex. mini-pelle 2,5 t)"
+                            : "Produit / service recherché"
+                        }
                         className={inputClass}
                       />
+
+                      {projectType === "machine" && (
+                        <input
+                          name="phone"
+                          type="tel"
+                          autoComplete="tel"
+                          placeholder="Téléphone"
+                          className={inputClass}
+                        />
+                      )}
 
                       <input
                         name="quantity"
