@@ -19,5 +19,15 @@ export async function submitLead(data: LeadPayload) {
     );
   }
 
+  /*
+   * Mémorise qu'une demande a été envoyée depuis ce navigateur,
+   * pour ne plus proposer la fenêtre « Alertes arrivages ».
+   */
+  try {
+    window.localStorage.setItem("pax-lead-envoye", String(Date.now()));
+  } catch {
+    /* stockage indisponible : sans conséquence */
+  }
+
   return result;
 }
