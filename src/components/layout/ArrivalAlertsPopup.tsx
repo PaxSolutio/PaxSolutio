@@ -29,6 +29,9 @@ const SESSION_KEY = "pax-alertes-vu";
 const DISMISS_DAYS = 30;
 const DELAY_MS = 40_000;
 
+/* Visuel de la colonne gauche (ordinateur) : photo de chantier ou produits du catalogue. */
+const VISUAL: "chantier" | "produits" = "produits";
+
 const EXCLUDED_PREFIXES = [
   "/admin",
   "/suivi",
@@ -278,23 +281,48 @@ export default function ArrivalAlertsPopup() {
 
         <div className="grid md:grid-cols-[0.95fr_1.05fr]">
           {/* Visuel */}
-          <div className="relative hidden overflow-hidden bg-[#071B33] md:block">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/engins/mini-pelles-usine.webp"
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover opacity-70"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071B33] via-[#071B33]/40 to-transparent" />
-            <div className="relative flex h-full flex-col justify-end p-8 text-white">
-              <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-[#FFF8EC] px-3 py-1.5 text-[12px] font-extrabold text-[#C77700]">
+          {VISUAL === "chantier" ? (
+            <div className="relative hidden overflow-hidden bg-[#071B33] md:block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/sectors/construction.webp"
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover object-[60%_center]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071B33]/95 via-[#071B33]/10 to-transparent" />
+              <div className="relative flex h-full flex-col justify-end p-8 text-white">
+                <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-[#FFF8EC] px-3 py-1.5 text-[12px] font-extrabold text-[#C77700]">
+                  <BellIcon small /> Alertes PaxSolutio
+                </span>
+                <p className="text-[22px] font-extrabold leading-tight">
+                  Mini-pelles, chariots élévateurs et machines importées.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#FFF8EC] via-[#FFF4E2] to-[#FDE7C2] p-8 md:flex">
+              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[12px] font-extrabold text-[#C77700] shadow-sm">
                 <BellIcon small /> Alertes PaxSolutio
               </span>
-              <p className="text-[22px] font-extrabold leading-tight">
+              <div className="relative my-4 flex flex-1 items-center justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/engins/mini-pelle-2t.webp"
+                  alt=""
+                  className="relative z-[1] w-[78%] -translate-x-[12%] mix-blend-multiply"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/engins/chariot-electrique.webp"
+                  alt=""
+                  className="absolute bottom-0 right-[-6%] w-[62%] mix-blend-multiply"
+                />
+              </div>
+              <p className="text-[21px] font-extrabold leading-tight text-[#071B33]">
                 Mini-pelles, chariots élévateurs et machines importées.
               </p>
             </div>
-          </div>
+          )}
 
           {/* Contenu */}
           <div className="p-6 sm:p-8">
