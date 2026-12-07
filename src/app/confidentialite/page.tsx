@@ -85,7 +85,11 @@ export default function PrivacyPage() {
                             automobile, contrôle qualité, logistique ou e-commerce ;
                         </li>
                         <li>préparer les échanges commerciaux ;</li>
-                        <li>assurer le suivi des demandes et projets.</li>
+                        <li>assurer le suivi des demandes et projets ;</li>
+                        <li>
+                            envoyer les alertes arrivages et opportunités aux personnes qui
+                            s&apos;y sont inscrites.
+                        </li>
                     </ul>
                 </section>
 
@@ -106,6 +110,13 @@ export default function PrivacyPage() {
                         suivi des demandes peuvent également reposer sur l&apos;intérêt
                         légitime de PaxSolutio à assurer le fonctionnement de son activité
                         et de ses outils professionnels.
+                    </p>
+
+                    <p className="mt-3">
+                        L&apos;envoi des alertes arrivages et opportunités repose sur votre
+                        consentement, donné en cochant la case prévue à cet effet. Vous
+                        pouvez le retirer à tout moment en répondant à l&apos;un de nos e-mails
+                        ou en nous contactant.
                     </p>
                 </section>
 
@@ -247,6 +258,13 @@ export default function PrivacyPage() {
                     <p className="mt-3">
                         Le site peut utiliser des technologies strictement nécessaires à son
                         fonctionnement.
+                    </p>
+
+                    <p className="mt-3">
+                        Le site enregistre notamment dans votre navigateur (stockage local)
+                        le fait que vous avez fermé la fenêtre d&apos;alertes, que vous vous y
+                        êtes inscrit ou que vous avez envoyé une demande, afin de ne pas vous
+                        la proposer à nouveau. Aucune donnée personnelle n&apos;y est stockée.
                     </p>
 
                     <p className="mt-3">
