@@ -30,7 +30,7 @@ const DISMISS_DAYS = 30;
 const DELAY_MS = 40_000;
 
 /* Visuel de la colonne gauche (ordinateur) : photo de chantier ou produits du catalogue. */
-const VISUAL: "chantier" | "produits" = "produits";
+const VISUAL: "chantier" | "produits" = "chantier";
 
 const EXCLUDED_PREFIXES = [
   "/admin",
