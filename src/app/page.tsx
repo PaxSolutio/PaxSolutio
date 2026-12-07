@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import CredibilitySection from "@/components/home/CredibilitySection";
 import FeaturedOffersSection from "@/components/home/FeaturedOffersSection";
-import FounderVideoSection from "@/components/home/FounderVideoSection";
 import SectorShowcase from "@/components/home/SectorShowcase";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/Footer";
@@ -14,11 +13,10 @@ import ServicesGrid from "@/components/home/servicesgrid";
 import ProcessTimeline from "@/components/home/processtimeline";
 import AutomotiveSection from "@/components/home/AutomotiveSection";
 import LogisticsSection from "@/components/home/LogisticsSection";
-import SupplierNetwork from "@/components/home/SupplierNetwork";
 import QualitySection from "@/components/home/QualitySection";
 import ProjectForm from "@/components/home/ProjectForm";
 import FinalCTA from "@/components/home/FinalCTA";
-import BusinessClubSection from "@/components/home/BusinessClubSection";
+import ProofSection from "@/components/home/ProofSection";
 
 // The catalogue must reflect current published prices on every request.
 export const dynamic = "force-dynamic";
@@ -45,23 +43,41 @@ export default function Home() {
     <main>
       <Header />
 
+      {/* 1. Promesse, vidéo et accès rapides (dont Engins) */}
       <Hero />
       <TrustBar />
-      <FounderVideoSection />
+
+      {/* 2. Offres commerciales (vitrine inchangée) */}
       <FeaturedOffersSection />
+
+      {/* 3. Preuves et réassurance */}
       <CredibilitySection />
-      <LatestNewsSection />
+      <ProofSection />
+
+      {/* 4. Univers et services */}
       <SectorShowcase />
       <ValueProposition />
       <ServicesGrid />
       <ProcessTimeline />
+
+      {/* 5. Formulaire remonté avant les sections détaillées */}
+      <ProjectForm />
+
       <AutomotiveSection />
       <LogisticsSection />
-      <SupplierNetwork />
       <QualitySection />
-      <ProjectForm />
+
+      {/* 6. Actualités déplacées en fin de page */}
+      <LatestNewsSection />
       <FinalCTA />
-      <BusinessClubSection />
+
+      {/*
+       * Retirés de l'accueil (fichiers conservés) :
+       * - FounderVideoSection : la vidéo est désormais dans le hero ;
+       * - SupplierNetwork : contenu disponible sur /fournisseurs ;
+       * - BusinessClubSection : accessible via l'onglet « Le Business Club »
+       *   du menu et le pied de page.
+       */}
 
       <Footer />
     </main>

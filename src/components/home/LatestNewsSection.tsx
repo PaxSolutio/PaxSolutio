@@ -90,7 +90,7 @@ export default async function LatestNewsSection() {
                             Intelligence & actualités
                         </div>
 
-                        <h2 className="mt-4 text-[34px] font-extrabold leading-[1.08] tracking-[-0.045em] text-[#071B33] sm:text-[42px]">
+                        <h2 className="mt-4 font-extrabold leading-[1.08] tracking-[-0.045em] text-[#071B33] text-[34px] sm:text-[42px] lg:text-[48px]">
                             Les mouvements
                             <span className="text-[#176BFF]">
                                 {" "}

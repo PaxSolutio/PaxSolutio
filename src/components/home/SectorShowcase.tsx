@@ -38,7 +38,7 @@ export default function SectorShowcase() {
                         Nos univers
                     </div>
 
-                    <h2 id="univers-title" className="mt-4 text-[34px] font-extrabold leading-[1.08] tracking-[-0.045em] text-[#071B33] sm:text-[42px]">
+                    <h2 id="univers-title" className="mt-4 font-extrabold leading-[1.08] tracking-[-0.045em] text-[#071B33] text-[34px] sm:text-[42px] lg:text-[48px]">
                         Explorez nos principaux
                         univers de sourcing.
                     </h2>

@@ -15,6 +15,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
 
     {
+      path: "/engins",
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+    },
+
+    {
+      path: "/engins/mini-pelles",
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+    },
+
+    {
+      path: "/engins/chariots-elevateurs",
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+    },
+
+    {
       path: "/sourcing",
       priority: 0.9,
       changeFrequency: "monthly" as const,

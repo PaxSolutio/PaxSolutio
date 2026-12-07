@@ -68,7 +68,7 @@ export default function AutomotiveSection() {
             Sourcing automobile
           </div>
 
-          <h2 className="mt-4 max-w-[650px] text-[38px] font-extrabold leading-[1.05] tracking-[-0.05em] sm:text-[46px] lg:text-[50px]">
+          <h2 className="mt-4 max-w-[650px] font-extrabold leading-[1.05] tracking-[-0.05em] text-[34px] sm:text-[42px] lg:text-[48px]">
             Recherchez et importez des véhicules
             <span className="text-[#74A8FF]">
               {" "}

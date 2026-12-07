@@ -96,7 +96,7 @@ export default function ProcessTimeline() {
               Notre méthode
             </div>
 
-            <h2 id="methode-title" className="mt-4 max-w-[720px] [overflow-wrap:anywhere] text-[36px] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] sm:text-[44px] lg:text-[48px]">
+            <h2 id="methode-title" className="mt-4 max-w-[720px] [overflow-wrap:anywhere] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#071B33] text-[34px] sm:text-[42px] lg:text-[48px]">
               Du besoin initial
               <span className="text-[#176BFF]">
                 {" "}

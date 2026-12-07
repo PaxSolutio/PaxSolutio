@@ -1,30 +1,7 @@
 import Link from "next/link";
 import HeroQuickLinks from "./HeroQuickLinks";
+import HeroVideo from "./HeroVideo";
 import styles from "./Hero.module.css";
-
-function FlowCard({
-  label,
-  title,
-  position,
-}: {
-  label: string;
-  title: string;
-  position?: string;
-}) {
-  return (
-    <div
-      className={`absolute rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_18px_60px_rgba(7,27,51,0.10)] backdrop-blur ${position}`}
-    >
-      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#176BFF]">
-        {label}
-      </span>
-
-      <div className="mt-1 text-sm font-extrabold text-[#071B33]">
-        {title}
-      </div>
-    </div>
-  );
-}
 
 export default function Hero() {
   return (
@@ -51,7 +28,8 @@ export default function Hero() {
 
           <p className={styles.description}>
             Du sourcing en Chine à votre livraison : recherche de fournisseurs,
-            contrôle qualité, import automobile et transport international.
+            engins de chantier et de manutention, contrôle qualité, import
+            automobile et transport international.
           </p>
 
           <div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row">
@@ -75,55 +53,15 @@ export default function Hero() {
 
           <div className="hero-credentials mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[#657386]">
             <span>✓ Sourcing B2B</span>
+            <span>✓ Engins & manutention</span>
             <span>✓ Automobile</span>
             <span>✓ Private Label</span>
             <span>✓ Import international</span>
           </div>
         </div>
 
-        <div className={styles.diagram}>
-          <div className="absolute left-1/2 top-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[#EAF2FF] to-[#E8F8FC]" />
-
-          <div className="absolute left-1/2 top-[13%] h-[72%] w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#8CB8FF] to-transparent" />
-
-          <div className="absolute left-1/2 top-[20%] h-3 w-3 -translate-x-1/2 rounded-full border-[3px] border-white bg-[#176BFF] shadow-md" />
-          <div className="absolute left-1/2 top-[46%] h-3 w-3 -translate-x-1/2 rounded-full border-[3px] border-white bg-[#176BFF] shadow-md" />
-          <div className="absolute left-1/2 top-[72%] h-3 w-3 -translate-x-1/2 rounded-full border-[3px] border-white bg-[#176BFF] shadow-md" />
-
-          <FlowCard
-            label="01 • SOURCER"
-            title="Identifier le fournisseur"
-            position="left-[4%] top-[12%] w-[195px] lg:left-[5%] lg:w-[210px]"
-          />
-
-          <FlowCard
-            label="02 • VÉRIFIER"
-            title="Contrôler la production"
-            position="right-[2%] top-[31%] w-[210px] lg:right-[-1%] lg:top-[27%] lg:w-[210px]"
-          />
-
-          <FlowCard
-            label="03 • EXPÉDIER"
-            title="Organiser le transport"
-            position="left-[8%] top-[57%] w-[210px] lg:left-[2%] lg:top-[56%] lg:w-[210px]"
-          />
-
-          <FlowCard
-            label="04 • LIVRER"
-            title="Acheminer à destination"
-            position="right-[3%] top-[78%] w-[195px] lg:right-[5%] lg:w-[210px]"
-          />
-          <div className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[22px] border border-white bg-[#071B33] shadow-[0_25px_80px_rgba(7,27,51,0.22)] lg:h-28 lg:w-28 lg:rounded-[28px]">
-
-            <div className="text-center">
-              <div className="text-[12px] font-black tracking-[0.12em] text-white">
-                PAX
-              </div>
-              <div className="text-[12px] font-black tracking-[0.12em] text-[#5F9BFF]">
-                SOLUTIO
-              </div>
-            </div>
-          </div>
+        <div className={styles.media}>
+          <HeroVideo />
         </div>
       </div>
     </section>
