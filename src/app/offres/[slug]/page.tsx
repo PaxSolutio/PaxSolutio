@@ -6,6 +6,7 @@ import OfferQuoteForm from "@/components/offers/OfferQuoteForm";
 import OfferPaymentBox from "@/components/offers/OfferPaymentBox";
 import OfferDeliveries from "@/components/offers/OfferDeliveries";
 import { deliveryMediaBySlug } from "@/data/deliveries";
+import { orderSpecifications } from "@/lib/offer-specs";
 import { offerHighlightsBySlug, type OfferHighlight } from "@/data/offerHighlights";
 
 import type {
@@ -21,61 +22,6 @@ import {
 
 export const dynamic =
     "force-dynamic";
-
-/*
- * La base (jsonb) ne conserve pas l'ordre de saisie des caractéristiques.
- * On les remet dans un ordre de lecture logique : moteur, performances,
- * dimensions ; les autres suivent dans l'ordre alphabétique.
- */
-const SPEC_ORDER = [
-    "moteur",
-    "puissance",
-    "norme",
-    "capacité",
-    "taille",
-    "surface",
-    "structure",
-    "poids",
-    "profondeur",
-    "hauteur de déversement",
-    "hauteur de fouille",
-    "hauteur de levée",
-    "rayon de fouille",
-    "force",
-    "pression",
-    "vitesse",
-    "pente",
-    "batterie",
-    "autonomie",
-    "longueur",
-    "largeur",
-    "hauteur",
-    "dimensions",
-    "chenilles",
-    "pneus",
-    "garde",
-    "rayon de rotation",
-    "rayon de braquage",
-    "épaisseur",
-    "montage",
-    "cordes",
-    "coins",
-    "tapis",
-    "utilisation",
-    "garantie",
-];
-
-function orderSpecifications(specifications: Record<string, unknown>) {
-    const rank = (label: string) => {
-        const normalized = label.toLowerCase().trim();
-        const index = SPEC_ORDER.findIndex((prefix) => normalized.startsWith(prefix));
-        return index === -1 ? SPEC_ORDER.length : index;
-    };
-
-    return Object.entries(specifications).sort(
-        ([a], [b]) => rank(a) - rank(b) || a.localeCompare(b, "fr")
-    );
-}
 
 async function getOffer(
     slug: string

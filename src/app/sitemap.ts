@@ -39,6 +39,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
 
     {
+      path: "/mini-pelle-1-5-tonne-kubota",
+      priority: 0.8,
+      changeFrequency: "weekly" as const,
+    },
+
+    {
+      path: "/mini-pelle-neuve-pas-chere",
+      priority: 0.8,
+      changeFrequency: "weekly" as const,
+    },
+
+    {
+      path: "/ring-de-boxe-pour-club",
+      priority: 0.8,
+      changeFrequency: "weekly" as const,
+    },
+
+    {
       path: "/sourcing",
       priority: 0.9,
       changeFrequency: "monthly" as const,
