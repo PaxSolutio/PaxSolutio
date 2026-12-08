@@ -27,9 +27,6 @@ export type GrandSlamOffer = {
   conditions: string;
 };
 
-/** Prix de vente séparé d'un godet chez PaxSolutio (sert à chiffrer le bonus). */
-const BUCKET_PRICE = 150;
-
 export const grandSlamBySlug: Record<string, GrandSlamOffer> = {
   "minipelle-compacte-1t5": {
     kicker: "Offre complète mini-pelle 1,5 t",
@@ -38,8 +35,8 @@ export const grandSlamBySlug: Record<string, GrandSlamOffer> = {
       {
         icon: "bucket",
         title: "3 godets au choix inclus",
-        value: `${BUCKET_PRICE * 3} € de godets`,
-        text: `Tranchée, terrassement ou curage : vous choisissez vos 3 largeurs. Valeur : ${BUCKET_PRICE} € le godet, notre prix de vente séparé.`,
+        value: "Inclus dans le prix",
+        text: "Tranchée, terrassement ou curage : vous choisissez vos 3 largeurs selon vos chantiers.",
       },
       {
         icon: "truck",
