@@ -5,6 +5,7 @@ export default function OfferPrice({offer}:{offer:CommercialPriceInput}){
   return <div className={styles.price} data-price-status={price.amount===null?"quote":"qualified"}>
     {price.amount!==null&&<span className={styles.priceLabel}>{price.label}</span>}
     <strong>{price.text}</strong>
+    {price.amount!==null&&price.tax&&<span className={styles.priceLabel}>{price.tax}</span>}
     {price.amount===null&&<span className={styles.priceLabel}>{price.label}</span>}
   </div>;
 }
