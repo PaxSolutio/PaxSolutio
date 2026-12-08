@@ -6,6 +6,8 @@ import Footer from "@/components/layout/Footer";
 import MachineQuoteForm from "@/components/machines/MachineQuoteForm";
 import OfferDeliveries from "@/components/offers/OfferDeliveries";
 import BuyVsRentCalculator from "./BuyVsRentCalculator";
+import GrandSlamOffer from "@/components/offers/GrandSlamOffer";
+import { grandSlamBySlug } from "@/data/grandSlam";
 
 import { contactPhoneDisplay, contactPhoneHref, contactWhatsAppHref } from "@/data/contact";
 import { deliveryMediaBySlug } from "@/data/deliveries";
@@ -51,6 +53,7 @@ export default async function KeywordLandingPage({ page }: { page: KeywordPage }
       ? orderSpecifications(offer.specifications).slice(0, 10)
       : [];
   const media = deliveryMediaBySlug[page.offerSlug] ?? [];
+  const grandSlam = grandSlamBySlug[page.offerSlug];
   const related = keywordPages.filter((item) => item.path !== page.path);
 
   const structuredData = [
@@ -147,6 +150,14 @@ export default async function KeywordLandingPage({ page }: { page: KeywordPage }
           </div>
         </div>
       </section>
+
+      {grandSlam && (
+        <section className="bg-white pb-16 lg:pb-20">
+          <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
+            <GrandSlamOffer offer={grandSlam} quoteHref="#devis" />
+          </div>
+        </section>
+      )}
 
       {/* CONTENU */}
       <section className="border-t border-[#E8EDF4] bg-[#F6F8FB] py-16 lg:py-20">
