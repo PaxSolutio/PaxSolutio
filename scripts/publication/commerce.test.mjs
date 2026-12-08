@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {commercialPrice,commercialCopy} from '../../src/lib/commercial-pricing.ts';
-for(const amount of [750,16999,3499,1,891.25])test(`catalogue EUR ${amount} unchanged TTC`,()=>{
+for(const amount of [750,16999,3499,1,891.25])test(`catalogue EUR ${amount} unchanged, VAT franchise mention`,()=>{
  const price=commercialPrice({price_from:amount,currency:'EUR',price_label:'HT'});
- assert.equal(price.amount,amount);assert.equal(price.tax,'TTC');assert.match(price.text,/TTC$/);
+ assert.equal(price.amount,amount);assert.equal(price.tax,'TVA non applicable, art. 293 B du CGI');assert.doesNotMatch(price.text,/TTC|HT/);assert.match(price.text,/€$/);
 });
 for(const amount of [null,undefined,NaN,Infinity,-1,0])test('missing/unreliable price '+amount,()=>assert.equal(commercialPrice({price_from:amount,currency:'EUR'}).text,'Sur devis'));
 test('no silent foreign currency conversion',()=>assert.equal(commercialPrice({price_from:750,currency:'USD'}).amount,null));

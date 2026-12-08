@@ -33,6 +33,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
 
     {
+      path: "/offres",
+      priority: 0.9,
+      changeFrequency: "weekly" as const,
+    },
+
+    {
       path: "/sourcing",
       priority: 0.9,
       changeFrequency: "monthly" as const,
@@ -186,8 +192,40 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
+  /*
+   * Offres commerciales publiées (fiches produits /offres/[slug]).
+   * Même logique que les nouveautés : uniquement le statut « published »,
+   * et le sitemap reste disponible si Supabase ne répond pas.
+   */
+  let offerPages: MetadataRoute.Sitemap = [];
+
+  try {
+    const supabase = createServerSupabaseClient();
+
+    const { data: offers, error } = await supabase
+      .from("commercial_offers")
+      .select("slug, updated_at, featured")
+      .eq("status", "published");
+
+    if (error) {
+      console.error("Erreur récupération offres pour sitemap :", error);
+    } else {
+      offerPages = (offers ?? [])
+        .filter((offer) => Boolean(offer.slug))
+        .map((offer) => ({
+          url: `${baseUrl}/offres/${offer.slug}`,
+          lastModified: offer.updated_at ?? undefined,
+          changeFrequency: "weekly" as const,
+          priority: offer.featured ? 0.85 : 0.8,
+        }));
+    }
+  } catch (error) {
+    console.error("Erreur génération sitemap offres :", error);
+  }
+
   return [
     ...staticPages,
+    ...offerPages,
     ...industryPages,
     ...resourcePages,
     ...newsPages,

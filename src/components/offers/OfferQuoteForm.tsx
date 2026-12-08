@@ -32,7 +32,7 @@ function formatPrice(
             currency,
             maximumFractionDigits: 2,
         }
-    ).format(value) + (currency === "EUR" ? " TTC" : "");
+    ).format(value);
 }
 
 export default function OfferQuoteForm({

@@ -104,7 +104,7 @@ function formatPrice(
                     : 2,
             maximumFractionDigits: 2,
         }
-    ).format(value) + (currency === "EUR" ? " TTC" : "");
+    ).format(value);
 }
 
 function sleep(ms: number) {
