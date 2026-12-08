@@ -35,7 +35,13 @@ export default function OfferDeliveries({ media }: { media: DeliveryMedia[] }) {
                             key={item.src}
                             className="overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_14px_40px_rgba(15,23,42,0.05)]"
                         >
-                            <div className="relative aspect-[3/4] bg-slate-100">
+                            <div
+                                className={`relative aspect-[3/4] ${
+                                    item.type === "render"
+                                        ? "bg-[#767980]"
+                                        : "bg-slate-100"
+                                }`}
+                            >
                                 {item.type === "video" ? (
                                     <video
                                         src={item.src}
@@ -54,7 +60,11 @@ export default function OfferDeliveries({ media }: { media: DeliveryMedia[] }) {
                                         alt={item.caption}
                                         fill
                                         sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 100vw"
-                                        className="object-cover"
+                                        className={
+                                            item.width > item.height
+                                                ? "object-contain"
+                                                : "object-cover"
+                                        }
                                     />
                                 )}
                             </div>
@@ -64,7 +74,12 @@ export default function OfferDeliveries({ media }: { media: DeliveryMedia[] }) {
                                     {item.caption}
                                 </div>
                                 <div className="mt-1 text-xs text-slate-500">
-                                    {item.type === "video" ? "Vidéo" : "Photo"} · {item.date}
+                                    {item.type === "video"
+                                        ? "Vidéo"
+                                        : item.type === "render"
+                                          ? "Rendu 3D, non contractuel"
+                                          : "Photo"}
+                                    {item.date ? ` · ${item.date}` : ""}
                                 </div>
                             </figcaption>
                         </figure>

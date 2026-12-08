@@ -8,13 +8,13 @@
  */
 
 export type DeliveryMedia = {
-  type: "image" | "video";
+  type: "image" | "video" | "render";
   src: string;
   poster?: string;
   width: number;
   height: number;
   caption: string;
-  date: string;
+  date?: string;
 };
 
 const miniPelle15P: DeliveryMedia[] = [
@@ -72,7 +72,64 @@ const miniPelle15P: DeliveryMedia[] = [
   },
 ];
 
+const ringEscamotable: DeliveryMedia[] = [
+  {
+    type: "image",
+    src: "/livraisons/ring-replie.jpg",
+    width: 1050,
+    height: 1400,
+    caption: "Ring replié sur ses roulettes, rangé le long du mur",
+    date: "Septembre 2025",
+  },
+  {
+    type: "image",
+    src: "/livraisons/ring-montage-gymnase.jpg",
+    width: 1050,
+    height: 1400,
+    caption: "Dépliage et installation dans le gymnase d'un club",
+    date: "Septembre 2025",
+  },
+  {
+    type: "image",
+    src: "/livraisons/ring-installe-club.jpg",
+    width: 1050,
+    height: 1400,
+    caption: "Ring installé dans la salle d'un club, coins personnalisés",
+  },
+  {
+    type: "render",
+    src: "/livraisons/ring-rendu-3d-2.jpg",
+    width: 1370,
+    height: 897,
+    caption: "Rendu 3D d'une commande 5 × 5 m avec logo au sol",
+    date: "Juin 2026",
+  },
+  {
+    type: "render",
+    src: "/livraisons/ring-rendu-3d-1.jpg",
+    width: 1370,
+    height: 897,
+    caption: "Rendu 3D d'une commande 5 × 5 m, cordes et coins aux couleurs du club",
+    date: "Juin 2026",
+  },
+  {
+    type: "image",
+    src: "/livraisons/ring-arrivage-caisses.jpg",
+    width: 1050,
+    height: 1400,
+    caption: "Arrivage de rings en caisses bois dans notre entrepôt",
+  },
+  {
+    type: "image",
+    src: "/livraisons/ring-pieces-emballees.jpg",
+    width: 946,
+    height: 1380,
+    caption: "Coins et gaines de cordes emballés avant expédition",
+  },
+];
+
 /** Médias par slug de fiche (/offres/[slug]). */
 export const deliveryMediaBySlug: Record<string, DeliveryMedia[]> = {
   "minipelle-compacte-1t5": miniPelle15P,
+  "ring-de-boxe-escamotable": ringEscamotable,
 };
