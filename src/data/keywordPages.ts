@@ -53,12 +53,12 @@ export const keywordPages: KeywordPage[] = [
       "Une mini-pelle neuve de 1,5 tonne, compacte et facile à transporter, équipée d'un moteur Kubota reconnu pour sa fiabilité. Livrée prête à travailler avec ses accessoires, par un interlocuteur basé à Escaudain (59).",
     bullets: [
       "Moteur Kubota D722, norme Stage V",
-      "3 accessoires inclus",
-      "Livraison offerte jusqu'à 150 km",
-      "Machine contrôlée et essayée avant livraison",
+      "3 godets au choix inclus",
+      "Livrée sous 7 jours ouvrés si en stock",
+      "Essai à la livraison, refus sans frais si non conforme",
     ],
     priceNote:
-      "Prix pour la configuration de la fiche, 3 accessoires inclus. Au-delà de 150 km, le transport est chiffré dans votre devis.",
+      "Prix pour la configuration de la fiche, 3 godets au choix inclus. Livraison offerte jusqu'à 150 km ; au-delà, le transport est chiffré dans votre devis.",
     heroImage: {
       src: "/engins/mini-pelle-1-5t.webp",
       alt: "Mini-pelle 1,5 tonne neuve avec moteur Kubota",
@@ -91,7 +91,7 @@ export const keywordPages: KeywordPage[] = [
       {
         question: "Quel est le prix d'une mini-pelle 1,5 tonne Kubota neuve ?",
         answer:
-          "Le prix affiché sur cette page est celui de notre fiche, pour la configuration décrite et avec 3 accessoires inclus. La livraison est offerte jusqu'à 150 km ; au-delà, le transport est chiffré dans votre devis.",
+          "Le prix affiché sur cette page est celui de notre fiche, pour la configuration décrite, avec 3 godets au choix inclus. La livraison est offerte jusqu'à 150 km ; au-delà, le transport est chiffré dans votre devis.",
       },
       {
         question: "Quelle est la différence entre une 1 t et une 1,5 t ?",
@@ -135,11 +135,11 @@ export const keywordPages: KeywordPage[] = [
     bullets: [
       "Achat en direct, sans intermédiaire",
       "Moteur Kubota Stage V",
-      "Accessoires inclus",
+      "3 godets au choix inclus",
       "Livraison offerte jusqu'à 150 km",
     ],
     priceNote:
-      "Prix de notre mini-pelle 1,5 t, 3 accessoires inclus. Au-delà de 150 km, le transport est chiffré dans votre devis.",
+      "Prix de notre mini-pelle 1,5 t, 3 godets au choix inclus. Au-delà de 150 km, le transport est chiffré dans votre devis.",
     heroImage: {
       src: "/livraisons/livraison-remorque.jpg",
       alt: "Mini-pelle neuve chargée sur une remorque lors d'une livraison",

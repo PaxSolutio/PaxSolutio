@@ -7,6 +7,8 @@ import OfferPaymentBox from "@/components/offers/OfferPaymentBox";
 import OfferDeliveries from "@/components/offers/OfferDeliveries";
 import { deliveryMediaBySlug } from "@/data/deliveries";
 import { orderSpecifications } from "@/lib/offer-specs";
+import GrandSlamOffer from "@/components/offers/GrandSlamOffer";
+import { grandSlamBySlug } from "@/data/grandSlam";
 import { offerHighlightsBySlug, type OfferHighlight } from "@/data/offerHighlights";
 
 import type {
@@ -385,6 +387,12 @@ export default async function OfferPage({
                             </div>
                         </section>
                     )}
+
+                {grandSlamBySlug[offer.slug] ? (
+                    <div className="mt-16">
+                        <GrandSlamOffer offer={grandSlamBySlug[offer.slug]} />
+                    </div>
+                ) : null}
 
                 <OfferDeliveries media={deliveryMediaBySlug[offer.slug] ?? []} />
 
