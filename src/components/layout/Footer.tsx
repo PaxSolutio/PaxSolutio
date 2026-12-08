@@ -235,6 +235,27 @@ export default function Footer({
               </Link>
 
               <Link
+                href="/mini-pelle-1-5-tonne-kubota"
+                className="block !text-white/65 transition hover:!text-white"
+              >
+                Mini-pelle 1,5 t Kubota
+              </Link>
+
+              <Link
+                href="/mini-pelle-neuve-pas-chere"
+                className="block !text-white/65 transition hover:!text-white"
+              >
+                Mini-pelle neuve pas chère
+              </Link>
+
+              <Link
+                href="/ring-de-boxe-pour-club"
+                className="block !text-white/65 transition hover:!text-white"
+              >
+                Ring de boxe pour club
+              </Link>
+
+              <Link
                 href="/ressources/trouver-fournisseur-fiable-chine"
                 className="block !text-white/65 transition hover:!text-white"
               >
