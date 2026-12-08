@@ -4,6 +4,8 @@ import OfferPrice from "@/components/offers/OfferPrice";
 import OfferGallery from "@/components/offers/OfferGallery";
 import OfferQuoteForm from "@/components/offers/OfferQuoteForm";
 import OfferPaymentBox from "@/components/offers/OfferPaymentBox";
+import OfferDeliveries from "@/components/offers/OfferDeliveries";
+import { deliveryMediaBySlug } from "@/data/deliveries";
 
 import type {
     Metadata,
@@ -18,6 +20,51 @@ import {
 
 export const dynamic =
     "force-dynamic";
+
+/*
+ * La base (jsonb) ne conserve pas l'ordre de saisie des caractéristiques.
+ * On les remet dans un ordre de lecture logique : moteur, performances,
+ * dimensions ; les autres suivent dans l'ordre alphabétique.
+ */
+const SPEC_ORDER = [
+    "moteur",
+    "puissance",
+    "norme",
+    "capacité",
+    "poids",
+    "profondeur",
+    "hauteur de déversement",
+    "hauteur de fouille",
+    "hauteur de levée",
+    "rayon de fouille",
+    "force",
+    "pression",
+    "vitesse",
+    "pente",
+    "batterie",
+    "autonomie",
+    "longueur",
+    "largeur",
+    "hauteur",
+    "dimensions",
+    "chenilles",
+    "pneus",
+    "garde",
+    "rayon de rotation",
+    "rayon de braquage",
+];
+
+function orderSpecifications(specifications: Record<string, unknown>) {
+    const rank = (label: string) => {
+        const normalized = label.toLowerCase().trim();
+        const index = SPEC_ORDER.findIndex((prefix) => normalized.startsWith(prefix));
+        return index === -1 ? SPEC_ORDER.length : index;
+    };
+
+    return Object.entries(specifications).sort(
+        ([a], [b]) => rank(a) - rank(b) || a.localeCompare(b, "fr")
+    );
+}
 
 async function getOffer(
     slug: string
@@ -364,6 +411,8 @@ export default async function OfferPage({
                         </section>
                     )}
 
+                <OfferDeliveries media={deliveryMediaBySlug[offer.slug] ?? []} />
+
                 {offer.specifications &&
                     Object.keys(
                         offer.specifications
@@ -394,9 +443,7 @@ export default async function OfferPage({
 
                             <div className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_14px_40px_rgba(15,23,42,0.05)]">
                                 <div className="grid md:grid-cols-2">
-                                    {Object.entries(
-                                        offer.specifications
-                                    ).map(
+                                    {orderSpecifications(offer.specifications).map(
                                         (
                                             [
                                                 label,
