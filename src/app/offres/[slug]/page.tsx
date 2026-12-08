@@ -31,6 +31,9 @@ const SPEC_ORDER = [
     "puissance",
     "norme",
     "capacité",
+    "taille",
+    "surface",
+    "structure",
     "poids",
     "profondeur",
     "hauteur de déversement",
@@ -52,6 +55,13 @@ const SPEC_ORDER = [
     "garde",
     "rayon de rotation",
     "rayon de braquage",
+    "épaisseur",
+    "montage",
+    "cordes",
+    "coins",
+    "tapis",
+    "utilisation",
+    "garantie",
 ];
 
 function orderSpecifications(specifications: Record<string, unknown>) {
