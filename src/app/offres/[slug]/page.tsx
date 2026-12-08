@@ -6,6 +6,7 @@ import OfferQuoteForm from "@/components/offers/OfferQuoteForm";
 import OfferPaymentBox from "@/components/offers/OfferPaymentBox";
 import OfferDeliveries from "@/components/offers/OfferDeliveries";
 import { deliveryMediaBySlug } from "@/data/deliveries";
+import { offerHighlightsBySlug, type OfferHighlight } from "@/data/offerHighlights";
 
 import type {
     Metadata,
@@ -175,6 +176,8 @@ export default async function OfferPage({
 
     const price = commercialPrice(offer);
 
+    const highlights = offerHighlightsBySlug[offer.slug];
+
     const gallery =
         Array.isArray(
             offer.gallery_urls
@@ -247,16 +250,9 @@ export default async function OfferPage({
                             <OfferPrice offer={offer} />
 
                             <p className="mt-4 text-xs leading-5 text-slate-500">
-                                Tarif indicatif
-                                pouvant varier
-                                selon la
-                                configuration,
-                                les quantités,
-                                les conditions
-                                fournisseur, le
-                                marché de
-                                destination et
-                                la logistique. Transport, douane et immatriculation : uniquement si expressément inclus au devis.
+                                {highlights
+                                    ? highlights.priceNote
+                                    : "Tarif indicatif pouvant varier selon la configuration, les quantités, les conditions fournisseur, le marché de destination et la logistique. Transport, douane et immatriculation : uniquement si expressément inclus au devis."}
                             </p>
 
                             {!isReadOnlyPreview() && price.amount !== null ? <OfferPaymentBox
@@ -293,6 +289,28 @@ export default async function OfferPage({
                                     "Demander un devis"}
                             </Link>
 
+                            {highlights ? (
+                                <div className="mt-5 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
+                                    {highlights.badges.map((badge) => (
+                                        <div
+                                            key={badge.label}
+                                            className="rounded-2xl border border-slate-200 bg-white p-4"
+                                        >
+                                            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#0d63f3]">
+                                                <HighlightIcon icon={badge.icon} />
+                                            </div>
+
+                                            <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                                                {badge.label}
+                                            </div>
+
+                                            <div className="mt-1 text-xs font-semibold text-[#06101d]">
+                                                {badge.value}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : (
                             <div className="mt-5 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
                                 <div className="rounded-2xl border border-slate-200 bg-white p-4">
                                     <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#0d63f3]">
@@ -385,6 +403,7 @@ export default async function OfferPage({
                                     </div>
                                 </div>
                             </div>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -537,5 +556,52 @@ export default async function OfferPage({
                 </div>
             </section>
         </main >
+    );
+}
+
+
+function HighlightIcon({ icon }: { icon: OfferHighlight["icon"] }) {
+    const common = {
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        className: "h-5 w-5",
+        "aria-hidden": true,
+    } as const;
+
+    if (icon === "truck") {
+        return (
+            <svg {...common}>
+                <path d="M3 7h13v9H3z" />
+                <path d="M16 10h3l2 3v3h-5z" />
+                <circle cx="7" cy="18" r="1.5" />
+                <circle cx="17" cy="18" r="1.5" />
+            </svg>
+        );
+    }
+
+    if (icon === "shield") {
+        return (
+            <svg {...common}>
+                <path d="M12 3 5 6v5c0 4.6 2.9 8 7 10 4.1-2 7-5.4 7-10V6l-7-3Z" />
+                <path d="m9 12 2 2 4-4" />
+            </svg>
+        );
+    }
+
+    if (icon === "tools") {
+        return (
+            <svg {...common}>
+                <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z" />
+            </svg>
+        );
+    }
+
+    return (
+        <svg {...common}>
+            <path d="M7 3h7l5 5v13H7z" />
+            <path d="M14 3v5h5M10 13h6M10 17h6" />
+        </svg>
     );
 }
