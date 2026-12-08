@@ -31,6 +31,198 @@ export type Resource = {
 
 export const resources: Resource[] = [
   {
+    slug: "acheter-mini-pelle-importee-chine",
+
+    category: "Engins",
+
+    title: "Acheter une mini-pelle importée de Chine : 7 points à vérifier",
+
+    metaTitle: "Acheter une mini-pelle importée de Chine : 7 points à vérifier",
+
+    metaDescription:
+      "Moteur Stage V, déclaration de conformité, notice en français, pièces, garantie, livraison : les 7 vérifications à faire avant d'acheter une mini-pelle neuve importée de Chine.",
+
+    excerpt:
+      "Une mini-pelle importée peut coûter bien moins cher qu'une machine de marque. Voici ce qu'il faut vérifier pour que le bon prix reste une bonne affaire.",
+
+    readingTime: "7 min",
+
+    introduction:
+      "Les mini-pelles neuves fabriquées en Chine se sont fait une place sur les chantiers français : pour un artisan, un paysagiste ou un agriculteur, l'écart de prix avec une machine de grande marque est souvent important. Encore faut-il acheter une machine conforme, entretenable et livrée dans de bonnes conditions. Voici les sept points que nous vérifions nous-mêmes avant de proposer une machine.",
+
+    sections: [
+      {
+        heading: "1. Un moteur conforme à la norme Stage V",
+
+        paragraphs: [
+          "En Europe, les moteurs des engins de chantier sont soumis au règlement (UE) 2016/1628, qui fixe les limites d'émissions dites « Stage V ». Une machine neuve vendue dans l'Union doit être équipée d'un moteur conforme.",
+
+          "Demandez la marque et le modèle exacts du moteur, ainsi que sa norme d'émissions. Un moteur de marque connue (Kubota, par exemple) a aussi l'avantage d'être facile à entretenir en France.",
+        ],
+      },
+
+      {
+        heading: "2. La déclaration de conformité et le marquage CE",
+
+        paragraphs: [
+          "Une mini-pelle est une machine au sens de la réglementation européenne. Elle doit porter le marquage CE et être accompagnée d'une déclaration de conformité signée par le fabricant ou l'importateur.",
+
+          "Attention au calendrier : la directive machines 2006/42/CE s'applique jusqu'au 19 janvier 2027. À partir du 20 janvier 2027, c'est le règlement (UE) 2023/1230 qui s'applique, et la « déclaration CE de conformité » devient la « déclaration UE de conformité ». Pour une machine livrée après cette date, vérifiez que les documents suivent le nouveau texte.",
+        ],
+      },
+
+      {
+        heading: "3. Une notice d'utilisation en français",
+
+        paragraphs: [
+          "La notice d'instructions doit être fournie en français. C'est aussi un document que l'on vous demandera lors des vérifications périodiques si la machine est utilisée par des salariés.",
+        ],
+      },
+
+      {
+        heading: "4. Des pièces d'entretien disponibles",
+
+        paragraphs: [
+          "Le prix d'achat ne dit rien du coût d'utilisation. Avant d'acheter, demandez comment vous procurer les filtres, les flexibles hydrauliques, les chenilles et les dents de godet.",
+        ],
+
+        points: [
+          "Moteur de marque répandue : pièces chez les distributeurs en France",
+          "Références des filtres et du flexible le plus courant",
+          "Délai d'envoi des pièces spécifiques à la machine",
+        ],
+      },
+
+      {
+        heading: "5. Ce qui est inclus dans le prix",
+
+        paragraphs: [
+          "Deux machines au même prix peuvent être très différentes une fois livrées. Faites préciser par écrit les accessoires fournis (godets, lame, attache rapide), le circuit hydraulique auxiliaire pour un marteau ou une tarière, et le type de poste (canopy ou cabine).",
+        ],
+      },
+
+      {
+        heading: "6. La garantie et le contact en France",
+
+        paragraphs: [
+          "Demandez la durée de la garantie, ce qu'elle couvre et surtout qui la gère. Un interlocuteur joignable en France, qui connaît la machine, évite de longs échanges avec une usine à l'autre bout du monde.",
+        ],
+      },
+
+      {
+        heading: "7. La livraison, la mise en route et les obligations de l'employeur",
+
+        paragraphs: [
+          "Faites chiffrer la livraison jusqu'à votre adresse et demandez si la machine est essayée avant d'être remise. Demandez des vidéos de la machine en fonctionnement : un vendeur sérieux les fournit sans difficulté.",
+
+          "Si la mini-pelle est conduite par des salariés, l'employeur doit faire réaliser les vérifications périodiques prévues par le Code du travail et délivrer une autorisation de conduite, en général après un CACES R482 de catégorie A. Renseignez-vous auprès de votre organisme de vérification ou de votre service de prévention.",
+        ],
+      },
+    ],
+
+    relatedLinks: [
+      {
+        label: "Mini-pelle 1,5 tonne Kubota",
+        href: "/mini-pelle-1-5-tonne-kubota",
+      },
+      {
+        label: "Mini-pelle neuve pas chère : acheter ou louer ?",
+        href: "/mini-pelle-neuve-pas-chere",
+      },
+      {
+        label: "Toute notre gamme de mini-pelles",
+        href: "/engins/mini-pelles",
+      },
+    ],
+  },
+
+  {
+    slug: "taille-ring-de-boxe-club",
+
+    category: "Équipement sportif",
+
+    title: "Quelle taille de ring de boxe choisir pour son club ?",
+
+    metaTitle: "Quelle taille de ring de boxe choisir pour son club ?",
+
+    metaDescription:
+      "4 × 4, 5 × 5 ou 6 × 6 m : comment choisir la taille d'un ring de boxe selon votre salle, vos pratiques et vos galas. Dimensions de compétition, place autour du ring, ring fixe ou escamotable.",
+
+    excerpt:
+      "Dimensions de compétition, place disponible, ring fixe ou escamotable : les bons repères pour choisir le ring de votre club.",
+
+    readingTime: "6 min",
+
+    introduction:
+      "Le ring est souvent le plus gros investissement d'un club de boxe. Trop petit, il limite les combats et les galas ; trop grand, il bloque la salle. Voici comment choisir la bonne taille, en partant de la place dont vous disposez et de ce que vous voulez y faire.",
+
+    sections: [
+      {
+        heading: "Les dimensions de compétition",
+
+        paragraphs: [
+          "Dans les règlements de la boxe amateur internationale, le ring mesure entre 4,90 m et 6,10 m de côté, mesuré à l'intérieur des cordes. Les grandes compétitions internationales utilisent le format maximal de 6,10 m.",
+
+          "Ces règlements prévoient aussi une plateforme qui dépasse d'environ 45 cm à l'extérieur des cordes. La taille annoncée d'un ring peut donc correspondre à la plateforme ou à l'espace entre les cordes : demandez toujours les deux mesures.",
+        ],
+      },
+
+      {
+        heading: "Choisir selon l'usage du club",
+
+        paragraphs: [
+          "La plupart des clubs utilisent leur ring surtout pour l'entraînement et les mises de gants, et parfois pour un gala.",
+        ],
+
+        points: [
+          "Entraînement dans une petite salle : un format compact (4 × 4 m) suffit souvent",
+          "Club polyvalent, entraînement et galas : le 5 × 5 m est le format le plus courant",
+          "Compétitions officielles ou grands galas : visez le format de compétition, en vérifiant la mesure entre les cordes",
+        ],
+      },
+
+      {
+        heading: "Prévoir la place autour du ring",
+
+        paragraphs: [
+          "Comptez la plateforme, l'accès aux coins pour les entraîneurs, et un passage tout autour pour la sécurité. Pour un gala, ajoutez la place des juges, de la table officielle et du public.",
+
+          "Mesurez aussi la hauteur sous plafond et la largeur des portes si le ring doit être livré monté ou déplacé d'une salle à l'autre.",
+        ],
+      },
+
+      {
+        heading: "Ring fixe ou escamotable ?",
+
+        paragraphs: [
+          "Si votre salle est partagée avec d'autres sections ou d'autres associations, un ring escamotable change la vie : il se replie sur lui-même et se range le long d'un mur.",
+
+          "Notre ring escamotable, par exemple, se monte en une heure environ à trois ou quatre personnes et fait environ 1 m d'épaisseur une fois replié, sur roulettes.",
+        ],
+      },
+
+      {
+        heading: "Ce qui doit être inclus",
+
+        paragraphs: [
+          "Comparez les offres à contenu égal : structure, cordes et tendeurs, coins de protection, tapis et sa bâche, livraison et montage. La personnalisation (logo du club sur les coins ou au sol) est un vrai plus pour les galas et les photos.",
+        ],
+      },
+    ],
+
+    relatedLinks: [
+      {
+        label: "Ring de boxe pour club, escamotable",
+        href: "/ring-de-boxe-pour-club",
+      },
+      {
+        label: "Fiche du ring escamotable 5 × 5 m",
+        href: "/offres/ring-de-boxe-escamotable",
+      },
+    ],
+  },
+
+  {
     slug: "trouver-fournisseur-fiable-chine",
 
     category: "Sourcing",
