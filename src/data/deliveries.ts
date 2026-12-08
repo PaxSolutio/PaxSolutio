@@ -45,6 +45,15 @@ const miniPelle15P: DeliveryMedia[] = [
     date: "Août 2026",
   },
   {
+    type: "video",
+    src: "/livraisons/livraison-chargement-10d.mp4",
+    poster: "/livraisons/livraison-chargement-10d.jpg",
+    width: 720,
+    height: 1280,
+    caption: "Mini-pelle 10D chargée sur la remorque d'un client",
+    date: "Août 2026",
+  },
+  {
     type: "image",
     src: "/livraisons/livraison-accessoires.jpg",
     width: 1050,
