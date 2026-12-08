@@ -39,7 +39,7 @@ export const commitments = [
   },
   {
     title: "Interlocuteur en France",
-    text: "Une équipe à Escaudain (Hauts-de-France), du devis au suivi après livraison.",
+    text: "Un interlocuteur basé à Escaudain (Hauts-de-France), du devis au suivi après livraison.",
   },
   {
     title: "Présence en Chine",
