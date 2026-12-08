@@ -8,6 +8,8 @@ const categories = [
   "Automobile",
   "Contrôle qualité",
   "Incoterms",
+  "Engins",
+  "Équipement sportif",
 ];
 
 export default function ResourcesGrid() {
