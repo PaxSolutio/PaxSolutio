@@ -21,12 +21,50 @@ export type Testimonial = {
   company?: string;
 };
 
-export const deliveries: Delivery[] = [];
+export const deliveries: Delivery[] = [
+  {
+    image: "/livraisons/livraison-remorque.jpg",
+    title: "Mini-pelle 15P chargée chez un client",
+    place: "Août 2026",
+  },
+  {
+    image: "/livraisons/ring-installe-club.jpg",
+    title: "Ring 5 × 5 m installé dans un club",
+    place: "Livraison et montage inclus",
+  },
+  {
+    image: "/livraisons/livraison-accessoires.jpg",
+    title: "Mini-pelle préparée avec ses accessoires",
+    place: "Août 2026",
+  },
+];
 
-export const testimonials: Testimonial[] = [];
+/*
+ * Avis publiés par nos clients sur notre fiche Google (5/5).
+ * Texte repris tel quel ; prénom et initiale du nom seulement.
+ */
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      "Merci pour votre professionnalisme et vos efficacité à rebondir à toutes éventualités et contraintes dues aux aléas du transport. Je recommande vivement et ce les yeux fermés.",
+    author: "Aziza A.",
+    company: "Avis Google · 5/5 · novembre 2026",
+  },
+  {
+    quote: "À l'écoute et répond totalement à nos besoins.",
+    author: "Gwenaelle S.",
+    company: "Avis Google · 5/5 · août 2026",
+  },
+  {
+    quote: "Du très sérieux !!",
+    author: "Anthony S.",
+    company: "Avis Google · 5/5 · août 2026",
+  },
+];
 
-/** Lien vers la fiche Google (avis clients), à renseigner quand elle existe. */
-export const googleReviewsUrl = "";
+/** Fiche Google de PaxSolutio (avis clients). */
+export const googleReviewsUrl =
+  "https://www.google.com/maps/search/?api=1&query=PaxSolutio%20Escaudain";
 
 export const commitments = [
   {

@@ -46,7 +46,7 @@ export default function ProofSection() {
                 <figure key={delivery.image} className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
                   <Image
                     src={delivery.image}
-                    alt={`${delivery.title} livré à ${delivery.place}`}
+                    alt={delivery.title}
                     width={800}
                     height={600}
                     sizes="(max-width: 640px) 100vw, 400px"
@@ -85,7 +85,7 @@ export default function ProofSection() {
             rel="noopener noreferrer"
             className="mt-10 inline-flex text-sm font-extrabold text-[#176BFF]"
           >
-            Voir nos avis Google →
+            Voir tous nos avis sur Google →
           </a>
         )}
       </div>
