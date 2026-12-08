@@ -119,7 +119,7 @@ export const machineCategories: MachineCategory[] = [
         image: "/engins/mini-pelle-1-5t.webp",
         specs: [
           { label: "Poids", value: "1 500 kg" },
-          { label: "Prof. de fouille", value: "1,85 m" },
+          { label: "Prof. de fouille", value: "1,80 m" },
           { label: "Moteur", value: "KOOP, Briggs & Stratton, Rato ou Kubota" },
           { label: "Poste", value: "Canopy" },
         ],
