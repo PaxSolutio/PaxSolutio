@@ -48,6 +48,23 @@ export const guides: Guide[] = [
       "Ce qu’on ne peut pas faire depuis la France",
     ],
   },
+  {
+    slug: "villes-usines-chine",
+    title: "La carte des villes-usines de Chine",
+    subtitle: "Produit par produit : la ville où se trouvent les usines, ce qu’on y trouve et le salon où les rencontrer.",
+    metaTitle: "Carte des villes-usines de Chine : quel produit, quelle ville",
+    metaDescription:
+      "Guide gratuit PDF : 16 filières chinoises et leurs villes de production (mini-pelles à Jining, meubles à Foshan, jouets à Chenghai, outillage à Yongkang…), et les salons où rencontrer les usines.",
+    pdf: "/guides/guide-villes-usines-chine-paxsolutio.pdf",
+    pages: 4,
+    points: [
+      "16 filières et leurs villes de production",
+      "Engins, chariots, fitness, outillage, meubles, luminaires, textile…",
+      "Les salons où rencontrer les usines, avec leurs dates",
+      "Pourquoi une ville sur une fiche Alibaba ne prouve rien",
+      "Comment s’en servir pour comparer 3 usines",
+    ],
+  },
 ];
 
 export function getGuide(slug: string) {

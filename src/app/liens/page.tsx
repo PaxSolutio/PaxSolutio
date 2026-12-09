@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 const links: { href: string; label: string; sub: string; icon: string; external?: boolean; highlight?: boolean }[] = [
   { href: "/guides/importer-de-chine", label: "Guide gratuit : de l’usine à ta porte", sub: "Importer de Chine en 8 étapes", icon: "📘", highlight: true },
   { href: "/guides/trouver-un-fournisseur", label: "Guide gratuit : trouver ton fournisseur", sub: "Où cherche un sourceur, comment il trie", icon: "🔎" },
+  { href: "/guides/villes-usines-chine", label: "Guide gratuit : la carte des villes-usines", sub: "Quel produit, quelle ville, quel salon", icon: "🗺️" },
   { href: "/contact", label: "Demander un devis", sub: "Décris ton projet en 2 minutes", icon: "📦" },
   { href: "/mini-pelle-1-5-tonne-kubota", label: "Mini-pelle 1,5 t Kubota", sub: "Prix, vidéos, livraison offerte jusqu’à 150 km", icon: "🚜" },
   { href: "/ring-de-boxe-pour-club", label: "Ring de boxe pour club", sub: "Escamotable, monté en 1 h environ", icon: "🥊" },
