@@ -250,29 +250,53 @@ export default function PrivacyPage() {
                     </p>
                 </section>
 
-                <section>
+                <section id="cookies" className="scroll-mt-28">
                     <h2 className="text-xl font-extrabold text-[#071B33]">
                         Cookies et traceurs
                     </h2>
 
                     <p className="mt-3">
-                        Le site peut utiliser des technologies strictement nécessaires à son
-                        fonctionnement.
+                        Le site utilise des technologies strictement nécessaires à son
+                        fonctionnement. Il enregistre notamment dans votre navigateur
+                        (stockage local) le fait que vous avez fermé la fenêtre d&apos;alertes,
+                        que vous vous y êtes inscrit ou que vous avez envoyé une demande, ainsi
+                        que vos choix en matière de cookies (conservés 6 mois).
                     </p>
 
                     <p className="mt-3">
-                        Le site enregistre notamment dans votre navigateur (stockage local)
-                        le fait que vous avez fermé la fenêtre d&apos;alertes, que vous vous y
-                        êtes inscrit ou que vous avez envoyé une demande, afin de ne pas vous
-                        la proposer à nouveau. Aucune donnée personnelle n&apos;y est stockée.
+                        Pour savoir comment vous avez connu PaxSolutio, le site note pendant
+                        votre visite la source de celle-ci (par exemple un lien depuis
+                        Instagram, une annonce ou notre catalogue). Cette information reste
+                        dans votre onglet et n&apos;est transmise qu&apos;avec une demande que
+                        vous envoyez vous-même ; elle est alors conservée avec votre demande.
                     </p>
 
                     <p className="mt-3">
-                        Si des outils de mesure d&apos;audience, de publicité, de réseaux
-                        sociaux ou d&apos;autres traceurs nécessitant un consentement sont
-                        ajoutés ultérieurement, le site mettra en place un dispositif
-                        permettant aux utilisateurs d&apos;être informés et de faire leur
-                        choix avant le dépôt des traceurs concernés.
+                        Avec votre accord uniquement, le site utilise :
+                    </p>
+
+                    <ul className="mt-3 list-disc space-y-2 pl-6">
+                        <li>
+                            <strong>Google Analytics</strong> (Google Ireland Ltd) pour mesurer
+                            la fréquentation du site et le nombre de demandes envoyées ;
+                        </li>
+                        <li>
+                            <strong>le pixel Meta</strong> (Meta Platforms Ireland Ltd) et, le
+                            cas échéant, <strong>le pixel TikTok</strong> (TikTok Technology
+                            Ltd) pour mesurer l&apos;efficacité de nos publicités sur Facebook,
+                            Instagram et TikTok.
+                        </li>
+                    </ul>
+
+                    <p className="mt-3">
+                        Ces outils peuvent déposer des cookies et transmettre des données de
+                        navigation à ces sociétés, y compris hors de l&apos;Union européenne,
+                        dans le cadre de leurs propres garanties. Aucun de ces outils n&apos;est
+                        chargé tant que vous n&apos;avez pas accepté. Vous pouvez accepter,
+                        refuser ou personnaliser vos choix depuis le bandeau affiché lors de
+                        votre première visite, et les modifier à tout moment grâce au lien
+                        « Gérer les cookies » en bas de chaque page. Votre choix est redemandé
+                        au bout de 6 mois.
                     </p>
                 </section>
 

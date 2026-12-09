@@ -38,6 +38,18 @@ function escapeHtml(value: unknown) {
     .replaceAll("'", "&#039;");
 }
 
+/* Les objets (ex. « origine ») sont affichés en clair, et non « [object Object] ». */
+function formatValue(value: unknown): string {
+  if (Array.isArray(value)) return value.map(formatValue).join(", ");
+  if (value && typeof value === "object") {
+    return Object.entries(value as Record<string, unknown>)
+      .filter(([, v]) => v !== undefined && v !== null && v !== "")
+      .map(([k, v]) => `${k} : ${formatValue(v)}`)
+      .join(" · ");
+  }
+  return String(value ?? "");
+}
+
 function renderPayload(
   payload?: Record<string, unknown>
 ) {
@@ -80,7 +92,7 @@ function renderPayload(
               font-weight: 600;
             "
           >
-            ${escapeHtml(value)}
+            ${escapeHtml(formatValue(value))}
           </td>
         </tr>
       `

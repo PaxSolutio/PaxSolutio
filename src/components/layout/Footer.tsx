@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { businessClubUrl } from "@/data/businessClub";
 import MobileContactBar from "./MobileContactBar";
+import ManageCookiesButton from "@/components/tracking-consent/ManageCookiesButton";
 
 export default function Footer({
   quoteHref,
@@ -362,6 +363,8 @@ export default function Footer({
               >
                 Politique de confidentialité
               </Link>
+
+              <ManageCookiesButton className="!text-white/40 transition hover:!text-white" />
 
               <Link
                 href="/contact"

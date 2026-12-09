@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { isReadOnlyPreview } from "@/lib/preview-safety";
 import ArrivalAlertsPopup from "@/components/layout/ArrivalAlertsPopup";
+import TrackingManager from "@/components/tracking-consent/TrackingManager";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://paxsolutio.com"),
@@ -161,6 +162,7 @@ export default function RootLayout({
         {children}
 
         <ArrivalAlertsPopup />
+        <TrackingManager />
       </body>
     </html>
   );
