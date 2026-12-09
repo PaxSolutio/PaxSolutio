@@ -12,11 +12,11 @@ export default function Footer({
   return (
     <>
     <footer className="bg-[#071B33] text-white">
-      <div className="mx-auto max-w-[1280px] px-6 pb-28 pt-20 lg:px-10 lg:pb-28 lg:pt-24 xl:py-24">
-        <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-[1.4fr_0.85fr_0.85fr_0.85fr]">
+      <div className="mx-auto max-w-[1280px] px-6 pb-28 pt-14 lg:px-10 lg:pb-28 lg:pt-20 xl:py-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-14 lg:grid-cols-[1.4fr_0.85fr_0.85fr_0.85fr]">
           {/* MARQUE */}
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <Link
               href="/"
               className="text-[22px] font-extrabold tracking-[-0.04em] text-white"
@@ -305,7 +305,7 @@ export default function Footer({
 
             {/* NOUVEAUTÉS */}
 
-            <div className="mt-9 rounded-[18px] border border-white/10 bg-white/[0.035] p-5">
+            <div className="mt-9 hidden rounded-[18px] border border-white/10 bg-white/[0.035] p-5 md:block">
               <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#5F9BFF]">
                 Nouveautés
               </div>
@@ -326,7 +326,7 @@ export default function Footer({
 
             {/* RESSOURCES */}
 
-            <div className="mt-4 rounded-[18px] border border-white/10 bg-white/[0.02] p-5">
+            <div className="mt-4 hidden rounded-[18px] border border-white/10 bg-white/[0.02] p-5 md:block">
               <div className="text-[10px] font-black uppercase tracking-[0.16em] text-[#5F9BFF]">
                 Guides
               </div>

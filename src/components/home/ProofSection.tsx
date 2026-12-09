@@ -14,7 +14,7 @@ import {
  */
 export default function ProofSection() {
   return (
-    <section className="bg-white py-14 lg:py-20">
+    <section className="bg-white py-12 lg:py-16">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#176BFF]">
           Nos engagements
@@ -24,33 +24,33 @@ export default function ProofSection() {
           Acheter en direct, sans prendre de risque.
         </h2>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {commitments.map((item) => (
-            <div key={item.title} className="rounded-2xl border border-[#E2E8F0] bg-[#FBFCFE] p-6">
+            <div key={item.title} className="rounded-2xl border border-[#E2E8F0] bg-[#FBFCFE] p-4 sm:p-5">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#176BFF] text-xs font-black text-white">
                 ✓
               </span>
               <h3 className="mt-4 text-base font-extrabold text-[#071B33]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#657386]">{item.text}</p>
+              <p className="mt-2 text-[13px] leading-5 text-[#657386] sm:text-sm sm:leading-6">{item.text}</p>
             </div>
           ))}
         </div>
 
         {deliveries.length > 0 && (
-          <div className="mt-14">
+          <div className="mt-10">
             <h3 className="text-xl font-extrabold tracking-[-0.03em] text-[#071B33]">
               Nos dernières livraisons
             </h3>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="-mx-6 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
               {deliveries.map((delivery) => (
-                <figure key={delivery.image} className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
+                <figure key={delivery.image} className="w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white sm:w-auto">
                   <Image
                     src={delivery.image}
                     alt={delivery.title}
                     width={800}
                     height={600}
                     sizes="(max-width: 640px) 100vw, 400px"
-                    className="aspect-[4/3] h-auto w-full object-cover"
+                    className="aspect-[16/10] h-auto w-full object-cover"
                   />
                   <figcaption className="p-4 text-sm">
                     <span className="font-extrabold text-[#071B33]">{delivery.title}</span>
@@ -63,9 +63,9 @@ export default function ProofSection() {
         )}
 
         {testimonials.length > 0 && (
-          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="-mx-6 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
             {testimonials.map((testimonial) => (
-              <blockquote key={testimonial.quote} className="rounded-2xl bg-[#F3F6FA] p-6">
+              <blockquote key={testimonial.quote} className="w-[82%] shrink-0 snap-start rounded-2xl bg-[#F3F6FA] p-6 sm:w-auto">
                 <p className="text-sm leading-7 text-[#34465D]">« {testimonial.quote} »</p>
                 <footer className="mt-4 text-sm font-extrabold text-[#071B33]">
                   {testimonial.author}
@@ -83,7 +83,7 @@ export default function ProofSection() {
             href={googleReviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-10 inline-flex text-sm font-extrabold text-[#176BFF]"
+            className="mt-6 inline-flex text-sm font-extrabold text-[#176BFF]"
           >
             Voir tous nos avis sur Google →
           </a>
