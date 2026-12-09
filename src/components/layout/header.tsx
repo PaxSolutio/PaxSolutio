@@ -13,8 +13,10 @@ type NavigationItem = (typeof navigation)[number];
 
 function DesktopMegaMenu({
   item,
+  align = "center",
 }: {
   item: NavigationItem;
+  align?: "left" | "center";
 }) {
   if (!item.children) return null;
 
@@ -26,24 +28,25 @@ function DesktopMegaMenu({
 
   return (
     <div
-      className="
-        invisible absolute left-1/2 top-full
+      className={`
+        invisible absolute top-full
         z-[120]
-        w-[820px] -translate-x-1/2 pt-5
+        w-[min(820px,calc(100vw-2rem))] pt-5
+        ${align === "left" ? "-left-6" : "left-1/2 -translate-x-1/2"}
         opacity-0 translate-y-2
         transition-all duration-200
         group-hover:visible
         group-hover:translate-y-0
         group-hover:opacity-100
-      "
+      `}
     >
-      <div className="rounded-[24px] border border-[#DDE5EE] bg-white p-3 shadow-[0_28px_90px_rgba(7,27,51,0.18)]">
+      <div className="max-h-[calc(100vh-150px)] overflow-y-auto overscroll-contain rounded-[24px] border border-[#DDE5EE] bg-white p-3 shadow-[0_28px_90px_rgba(7,27,51,0.18)]">
         <div className="grid grid-cols-2 gap-2">
           {item.children.map((child) => (
             <Link
               key={`${child.label}-${child.href}`}
               href={child.href}
-              className="group/link rounded-[18px] bg-white p-5 transition duration-200 hover:bg-[#F6F8FB]"
+              className="group/link rounded-[18px] bg-white px-5 py-4 transition duration-200 hover:bg-[#F6F8FB]"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -52,7 +55,7 @@ function DesktopMegaMenu({
                   </div>
 
                   {child.description && (
-                    <p className="mt-2 text-sm leading-6 text-[#657386]">
+                    <p className="mt-1 text-[13px] leading-5 text-[#657386]">
                       {child.description}
                     </p>
                   )}
@@ -259,7 +262,7 @@ export default function Header() {
                     </svg>
                   </Link>
 
-                  <DesktopMegaMenu item={item} />
+                  <DesktopMegaMenu item={item} align={item === navigation[0] ? "left" : "center"} />
                 </div>
               ) : (
                 <Link
