@@ -1,6 +1,18 @@
 import type { LeadPayload } from "@/types/lead";
+import { trackLead } from "@/lib/tracking/analytics";
+import { getOrigin } from "@/lib/tracking/attribution";
 
-export async function submitLead(data: LeadPayload) {
+export async function submitLead(input: LeadPayload) {
+  /*
+   * Origine de la visite (Google, Instagram, Leboncoin, catalogue…),
+   * jointe à la demande pour savoir d'où viennent les devis.
+   */
+  const origine = getOrigin();
+  const data: LeadPayload = {
+    ...input,
+    payload: { ...(input.payload ?? {}), origine },
+  };
+
   const response = await fetch("/api/leads", {
     method: "POST",
 
@@ -28,6 +40,11 @@ export async function submitLead(data: LeadPayload) {
   } catch {
     /* stockage indisponible : sans conséquence */
   }
+
+  trackLead({
+    formType: String(input.payload?.projectType ?? input.type),
+    canal: origine.canal,
+  });
 
   return result;
 }
