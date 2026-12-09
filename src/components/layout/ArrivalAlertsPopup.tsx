@@ -39,6 +39,8 @@ const EXCLUDED_PREFIXES = [
   "/mentions-legales",
   "/confidentialite",
   "/fournisseurs",
+  "/guides",
+  "/liens",
   "/offres/",
 ];
 
