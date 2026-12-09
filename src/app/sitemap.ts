@@ -66,6 +66,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
     },
     {
+      path: "/accompagnement-chine",
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    },
+    {
       path: "/guides/villes-usines-chine",
       priority: 0.7,
       changeFrequency: "monthly" as const,

@@ -41,6 +41,7 @@ const EXCLUDED_PREFIXES = [
   "/fournisseurs",
   "/guides",
   "/liens",
+  "/accompagnement-chine",
   "/offres/",
 ];
 
