@@ -1,4 +1,4 @@
-export default function CredibilitySection() {
+export default function CredibilitySection({ compact = false }: { compact?: boolean } = {}) {
     const stats = [
         {
             value: "5+ ans",
@@ -98,12 +98,12 @@ export default function CredibilitySection() {
     ];
 
     return (
-        <section className="bg-white py-12 lg:py-20">
+        <section className={compact ? "bg-white pt-4 lg:pt-6" : "bg-white py-12 lg:py-20"}>
             <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
 
-                {/* INTRODUCTION */}
+                {/* INTRODUCTION (masquée en version compacte) */}
 
-                <div className="grid items-end gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+                <div className={compact ? "hidden" : "grid items-end gap-8 lg:grid-cols-[0.9fr_1.1fr]"}>
                     <div>
                         <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#176BFF]">
                             Présence & réseau
@@ -135,8 +135,8 @@ export default function CredibilitySection() {
 
                 {/* RÉASSURANCES COMPACTES */}
 
-                <div className="mt-10 border-y border-[#E2E8F0]">
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4">
+                <div className={`${compact ? "" : "mt-10 "}border-y border-[#E2E8F0]`}>
+                    <div className="grid grid-cols-2 lg:grid-cols-4">
                         {stats.map(
                             (
                                 stat,
@@ -146,7 +146,7 @@ export default function CredibilitySection() {
                                     key={
                                         stat.value
                                     }
-                                    className={`flex items-center gap-4 px-2 py-7 sm:px-5 lg:px-7 ${
+                                    className={`flex items-center gap-3 px-1 py-5 sm:gap-4 sm:px-5 lg:px-7 lg:py-7 ${
                                         index !==
                                         stats.length -
                                             1

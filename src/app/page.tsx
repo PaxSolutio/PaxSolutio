@@ -8,14 +8,9 @@ import LatestNewsSection from "@/components/home/LatestNewsSection";
 
 import Hero from "@/components/home/hero";
 import TrustBar from "@/components/home/trustbar";
-import ValueProposition from "@/components/home/valueProposition";
 import ServicesGrid from "@/components/home/servicesgrid";
 import ProcessTimeline from "@/components/home/processtimeline";
-import AutomotiveSection from "@/components/home/AutomotiveSection";
-import LogisticsSection from "@/components/home/LogisticsSection";
-import QualitySection from "@/components/home/QualitySection";
 import ProjectForm from "@/components/home/ProjectForm";
-import FinalCTA from "@/components/home/FinalCTA";
 import ProofSection from "@/components/home/ProofSection";
 
 // The catalogue must reflect current published prices on every request.
@@ -50,33 +45,31 @@ export default function Home() {
       {/* 2. Offres commerciales (vitrine inchangée) */}
       <FeaturedOffersSection />
 
-      {/* 3. Preuves et réassurance */}
-      <CredibilitySection />
+      {/* 3. Preuves et réassurance (chiffres en bandeau compact) */}
+      <CredibilitySection compact />
       <ProofSection />
 
       {/* 4. Univers et services */}
       <SectorShowcase />
-      <ValueProposition />
       <ServicesGrid />
       <ProcessTimeline />
 
       {/* 5. Formulaire remonté avant les sections détaillées */}
       <ProjectForm />
 
-      <AutomotiveSection />
-      <LogisticsSection />
-      <QualitySection />
-
       {/* 6. Actualités déplacées en fin de page */}
       <LatestNewsSection />
-      <FinalCTA />
 
       {/*
        * Retirés de l'accueil (fichiers conservés) :
        * - FounderVideoSection : la vidéo est désormais dans le hero ;
        * - SupplierNetwork : contenu disponible sur /fournisseurs ;
        * - BusinessClubSection : accessible via l'onglet « Le Business Club »
-       *   du menu et le pied de page.
+       *   du menu et le pied de page ;
+       * - ValueProposition : redondante avec ServicesGrid ;
+       * - AutomotiveSection, LogisticsSection, QualitySection : pages dédiées
+       *   (/sourcing-automobile, /logistique, /controle-qualite) et cartes des services ;
+       * - FinalCTA : le formulaire de projet joue ce rôle.
        */}
 
       <Footer />
