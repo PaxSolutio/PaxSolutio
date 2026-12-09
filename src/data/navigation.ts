@@ -26,6 +26,13 @@ export const navigation: NavigationGroup[] = [
       },
 
       {
+        label: "Accompagnement en Chine",
+        href: "/accompagnement-chine",
+        description:
+          "Visites d'usines et Foire de Canton 2027, en petit groupe, sur candidature.",
+      },
+
+      {
         label: "Recherche fournisseurs",
         href: "/fournisseurs",
         description:

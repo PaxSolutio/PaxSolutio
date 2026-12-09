@@ -139,6 +139,13 @@ export default function Footer({
               </Link>
 
               <Link
+                href="/accompagnement-chine"
+                className="block !text-white/65 transition hover:!text-white"
+              >
+                Accompagnement en Chine
+              </Link>
+
+              <Link
                 href="/logistique"
                 className="block !text-white/65 transition hover:!text-white"
               >

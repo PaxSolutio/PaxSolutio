@@ -59,6 +59,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 </li>
               ))}
             </ul>
+            {guide.slug === "villes-usines-chine" && (
+              <Link href="/accompagnement-chine" className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-[#F2D9AE] bg-[#FFF8EC] px-5 py-4 text-sm font-bold text-[#8A5A12]">
+                ✈️ Envie d&apos;y aller ? Nos départs usines et Foire de Canton 2027
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
             <p className="mt-8 text-sm leading-7 text-[#53677F]">
               Écrit par l&apos;équipe PaxSolutio, basée à Escaudain (59) et présente en Chine : la méthode que nous
               suivons pour chaque projet de nos clients.

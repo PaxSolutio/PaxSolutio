@@ -24,6 +24,8 @@ export const trackedLinks: { usage: string; url: string }[] = [
   { usage: "Page Facebook", url: link("/", "facebook", "profil", "profil") },
   { usage: "Annonces Leboncoin : mini-pelle", url: link("/offres/minipelle-compacte-1t5", "leboncoin", "annonce", "minipelle-1t5") },
   { usage: "Annonces Leboncoin : autres machines", url: link("/offres", "leboncoin", "annonce", "engins") },
+  { usage: "Message « VOYAGE » sur TikTok", url: link("/accompagnement-chine", "tiktok", "message", "voyage") },
+  { usage: "Message « VOYAGE » sur Instagram", url: link("/accompagnement-chine", "instagram", "message", "voyage") },
   { usage: "Fiche Google (site web)", url: link("/", "gbp", "fiche", "fiche-google") },
   { usage: "Catalogue PDF : QR site", url: link("/", "catalogue", "qr", "catalogue-2026") },
   { usage: "Catalogue PDF : QR fiche mini-pelle", url: link("/offres/minipelle-compacte-1t5", "catalogue", "qr", "catalogue-2026") },
