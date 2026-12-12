@@ -4,6 +4,7 @@ import Link from "next/link";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/Footer";
 import MachineQuoteForm from "./MachineQuoteForm";
+import FinancingNotice from "./FinancingNotice";
 
 import {
   machineAdvantages,
@@ -99,6 +100,8 @@ export default function MachineLandingPage({
                 Devis détaillé : machine, transport, douane, livraison.
               </span>
             </div>
+
+            <FinancingNotice className="mt-6 max-w-[600px]" />
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
