@@ -5,6 +5,7 @@ import Link from "next/link";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/Footer";
 import MachineQuoteForm from "@/components/machines/MachineQuoteForm";
+import FinancingNotice from "@/components/machines/FinancingNotice";
 
 import { machineAdvantages, machineCategories } from "@/data/machines";
 import {
@@ -80,6 +81,8 @@ export default function EnginsPage() {
               WhatsApp
             </a>
           </div>
+
+          <FinancingNotice className="mt-8 max-w-[760px]" />
 
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {machineCategories.map((category) => (

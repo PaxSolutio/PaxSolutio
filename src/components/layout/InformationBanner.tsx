@@ -4,7 +4,7 @@ import styles from "./InformationBanner.module.css";
 
 // General information approved by the merchant; independent of product Pay Later eligibility.
 export const informationMessages = [
-  "Paiement en plusieurs fois disponible via PayPal · Selon éligibilité et modalités PayPal",
+  "Paiement en 3 à 12 fois, sous réserve d'acceptation · Attention ! Un crédit coûte de l'argent et doit être remboursé.",
   "Sourcing direct en Chine",
   "Sourcing et importation automobile",
   "Transport et logistique internationale",
