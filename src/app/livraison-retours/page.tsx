@@ -94,9 +94,19 @@ export default function DeliveryReturnsPage() {
           <p className="mt-3">
             Le produit doit nous être rendu au plus tard 14 jours après l&apos;envoi de votre décision. Nos machines
             et rings ne peuvent pas être renvoyés par la poste : nous organisons l&apos;enlèvement à votre adresse.{" "}
-            <strong>Les frais de retour sont à votre charge</strong> ; leur montant estimé est de{" "}
-            <strong>[MONTANT À DÉFINIR]</strong> et figure aussi dans votre devis.
+            <strong>Les frais directs de retour sont à votre charge.</strong> Ils dépendent de la zone et du
+            produit :
           </p>
+
+          <ul className="mt-3 list-disc space-y-2 pl-6">
+            <li>
+              dans le Nord (59), le Pas-de-Calais (62), la Somme (80) et l&apos;Aisne (02) : au maximum{" "}
+              <strong>[MONTANT À DÉFINIR] €</strong> environ ;
+            </li>
+            <li>
+              ailleurs en France : le montant maximum estimé est indiqué dans votre devis, avant toute commande.
+            </li>
+          </ul>
 
           <h3 className={h3}>Remboursement</h3>
           <p className="mt-3">

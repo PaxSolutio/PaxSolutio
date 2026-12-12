@@ -1,5 +1,6 @@
 import { commercialPrice, type CommercialPriceInput } from "@/lib/commercial-pricing";
 import { grandSlamBySlug } from "@/data/grandSlam";
+import { productAvailabilityBySlug } from "@/data/productAvailability";
 
 /**
  * Données produit (schema.org Product) des fiches /offres/[slug], lues par
@@ -12,7 +13,8 @@ import { grandSlamBySlug } from "@/data/grandSlam";
  * - politique de retour : page /livraison-retours (rétractation 14 jours pour
  *   les particuliers) ;
  * - disponibilité : uniquement quand on la connaît (stock réel de l'offre
- *   complète). Sans information, le champ est omis plutôt que deviné.
+ *   complète, ou src/data/productAvailability.ts). Sans information, le champ
+ *   est omis plutôt que deviné.
  */
 
 export const SITE_URL = "https://paxsolutio.com";
@@ -35,8 +37,10 @@ function absoluteUrl(url: string) {
 
 function availabilityFor(slug: string) {
   const stock = grandSlamBySlug[slug]?.stock;
-  if (!stock) return undefined;
-  return stock.available > 0 ? "https://schema.org/InStock" : "https://schema.org/BackOrder";
+  if (stock) return stock.available > 0 ? "https://schema.org/InStock" : "https://schema.org/BackOrder";
+  const declared = productAvailabilityBySlug[slug];
+  if (!declared) return undefined;
+  return declared.statut === "en-stock" ? "https://schema.org/InStock" : "https://schema.org/BackOrder";
 }
 
 export function buildProductStructuredData(offer: ProductOfferInput, images: string[]) {
