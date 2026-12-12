@@ -10,6 +10,7 @@ import { orderSpecifications } from "@/lib/offer-specs";
 import GrandSlamOffer from "@/components/offers/GrandSlamOffer";
 import { grandSlamBySlug } from "@/data/grandSlam";
 import { offerHighlightsBySlug, type OfferHighlight } from "@/data/offerHighlights";
+import { buildProductStructuredData } from "@/lib/product-structured-data";
 
 import type {
     Metadata,
@@ -138,8 +139,20 @@ export default async function OfferPage({
         ...gallery,
     ].filter(Boolean) as string[];
 
+    const productStructuredData =
+        buildProductStructuredData(offer, allImages);
+
     return (
         <main className="min-h-screen bg-[#f7f8fa]">
+            {productStructuredData ? (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(productStructuredData).replace(/</g, "\\u003c"),
+                    }}
+                />
+            ) : null}
+
             <section className="border-b border-slate-200 bg-white">
                 <div className="mx-auto max-w-7xl px-5 py-8 md:px-8">
                     <Link
