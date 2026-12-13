@@ -30,13 +30,13 @@ export const metadata: Metadata = {
 const flailMowers = [
   {
     name: "Broyeur MK800-G",
-    text: "Diesel, 80 cm de coupe · 4 290 €",
+    text: "Diesel, 80 cm de coupe · 4 290 €",
     href: "/offres/broyeur-radiocommande-chenilles-mk800-g",
     image: "/engins/broyeur-mk800g.webp",
   },
   {
     name: "Broyeur MK1000-T",
-    text: "Version renforcée, arceau et gyrophare · 5 490 €",
+    text: "Version renforcée, arceau et gyrophare · 5 490 €",
     href: "/offres/broyeur-radiocommande-chenilles-mk1000-t",
     image: "/engins/broyeur-mk1000t.webp",
   },
