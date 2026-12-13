@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Engins de chantier & manutention en import direct",
   description:
-    "Mini-pelles, chariots élévateurs et engins de manutention importés en direct, contrôlés avant départ et livrés sur votre site. Devis détaillé, interlocuteur en France.",
+    "Mini-pelles, chariots élévateurs, broyeurs radiocommandés et engins de manutention importés en direct, contrôlés avant départ et livrés sur votre site. Devis détaillé, interlocuteur en France.",
   alternates: { canonical: "/engins" },
   openGraph: {
     title: "Engins de chantier & manutention en import direct | PaxSolutio",
@@ -27,9 +27,28 @@ export const metadata: Metadata = {
   },
 };
 
-const allMachineOptions = machineCategories.flatMap((category) =>
-  category.formOptions.filter((option) => option !== "Je ne sais pas encore")
-);
+const flailMowers = [
+  {
+    name: "Broyeur MK800-G",
+    text: "Diesel, 80 cm de coupe · 4 290 €",
+    href: "/offres/broyeur-radiocommande-chenilles-mk800-g",
+    image: "/engins/broyeur-mk800g.webp",
+  },
+  {
+    name: "Broyeur MK1000-T",
+    text: "Version renforcée, arceau et gyrophare · 5 490 €",
+    href: "/offres/broyeur-radiocommande-chenilles-mk1000-t",
+    image: "/engins/broyeur-mk1000t.webp",
+  },
+];
+
+const allMachineOptions = [
+  ...machineCategories.flatMap((category) =>
+    category.formOptions.filter((option) => option !== "Je ne sais pas encore")
+  ),
+  "Broyeur radiocommandé MK800-G",
+  "Broyeur radiocommandé MK1000-T",
+];
 
 export default function EnginsPage() {
   return (
@@ -112,6 +131,45 @@ export default function EnginsPage() {
                 </div>
               </Link>
             ))}
+          </div>
+
+          <div className="mt-14">
+            <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-[#071B33]">
+              Broyeurs radiocommandés
+            </h2>
+            <p className="mt-2 max-w-[760px] text-base leading-7 text-[#657386]">
+              Débroussaillage à distance sur talus, fossés et friches. Machines neuves en stock en
+              Europe, mise en service et SAV en France.
+            </p>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {flailMowers.map((mower) => (
+                <Link
+                  key={mower.href}
+                  href={mower.href}
+                  className="group overflow-hidden rounded-[24px] border border-[#E2E8F0] border-t-4 border-t-[#E39B2D] bg-white transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(7,27,51,0.10)]"
+                >
+                  <div className="flex aspect-[16/9] items-center justify-center bg-white p-6">
+                    <Image
+                      src={mower.image}
+                      alt={mower.name}
+                      width={760}
+                      height={512}
+                      sizes="(max-width: 768px) 100vw, 600px"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-4 border-t border-[#EEF2F7] p-6">
+                    <div>
+                      <h3 className="text-2xl font-extrabold tracking-[-0.03em] text-[#071B33]">
+                        {mower.name}
+                      </h3>
+                      <p className="mt-1 text-sm text-[#657386]">{mower.text}</p>
+                    </div>
+                    <span className="text-2xl text-[#176BFF] transition group-hover:translate-x-1">→</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
