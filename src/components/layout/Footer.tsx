@@ -365,6 +365,13 @@ export default function Footer({
               </Link>
 
               <Link
+                href="/livraison-retours"
+                className="!text-white/40 transition hover:!text-white"
+              >
+                Livraison et retours
+              </Link>
+
+              <Link
                 href="/confidentialite"
                 className="!text-white/40 transition hover:!text-white"
               >

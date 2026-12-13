@@ -162,6 +162,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
 
     {
+      path: "/livraison-retours",
+      priority: 0.3,
+      changeFrequency: "yearly" as const,
+    },
+
+    {
       path: "/confidentialite",
       priority: 0.3,
       changeFrequency: "yearly" as const,
