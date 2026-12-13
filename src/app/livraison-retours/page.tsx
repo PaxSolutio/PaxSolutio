@@ -93,7 +93,8 @@ export default function DeliveryReturnsPage() {
           <h3 className={h3}>Retour du produit</h3>
           <p className="mt-3">
             Le produit doit nous être rendu au plus tard 14 jours après l&apos;envoi de votre décision. Nos machines
-            et rings ne peuvent pas être renvoyés par la poste : nous organisons l&apos;enlèvement à votre adresse.{" "}
+            et rings ne peuvent pas être renvoyés par la poste : nous organisons l&apos;enlèvement à votre adresse.
+            Vous pouvez aussi rapporter le produit à notre dépôt d&apos;Escaudain, sans frais.{" "}
             <strong>Les frais directs de retour sont à votre charge.</strong> Ils dépendent de la zone et du
             produit :
           </p>
@@ -190,7 +191,7 @@ export default function DeliveryReturnsPage() {
           </div>
         </section>
 
-        <p className="text-sm">Dernière mise à jour : 12 décembre 2026.</p>
+        <p className="text-sm">Dernière mise à jour : 13 décembre 2026.</p>
       </LegalPage>
 
       <Footer />

@@ -32,7 +32,7 @@ type ProductOfferInput = CommercialPriceInput & {
   category?: string | null;
 };
 
-function absoluteUrl(url: string) {
+export function absoluteUrl(url: string) {
   return url.startsWith("http") ? url : `${SITE_URL}${url.startsWith("/") ? "" : "/"}${url}`;
 }
 
@@ -43,7 +43,7 @@ export function availabilityFor(slug: string): "en-stock" | "sur-commande" {
 }
 
 /** Date au plus tard d'un produit sur commande (aujourd'hui + 60 jours). */
-function onOrderDate(now = new Date()) {
+export function onOrderDate(now = new Date()) {
   const d = new Date(now);
   d.setDate(d.getDate() + ON_ORDER_MAX_DAYS);
   return d.toISOString().slice(0, 10);
