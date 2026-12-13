@@ -101,7 +101,7 @@ export default function DeliveryReturnsPage() {
           <ul className="mt-3 list-disc space-y-2 pl-6">
             <li>
               dans le Nord (59), le Pas-de-Calais (62), la Somme (80) et l&apos;Aisne (02) : au maximum{" "}
-              <strong>[MONTANT À DÉFINIR] €</strong> environ ;
+              <strong>350 €</strong> ;
             </li>
             <li>
               ailleurs en France : le montant maximum estimé est indiqué dans votre devis, avant toute commande.

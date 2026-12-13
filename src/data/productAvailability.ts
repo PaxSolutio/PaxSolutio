@@ -2,19 +2,22 @@
  * Disponibilité déclarée à Google (onglet Shopping) pour chaque fiche /offres.
  * À METTRE À JOUR quand un produit passe en stock ou sur commande.
  *
- * - "en-stock" : livrable tout de suite ;
- * - "sur-commande" : arrivage par conteneur, délai indiqué dans `delai`.
- * La mini-pelle suit automatiquement le stock de l'offre complète
- * (src/data/grandSlam.ts) et n'a pas besoin d'être listée ici.
- * Un produit absent de cette liste n'a pas de disponibilité déclarée.
+ * Règle (décision propriétaire, 13 déc. 2026) : tout est SUR COMMANDE, livré
+ * sous 60 jours maximum, sauf les produits listés ici comme « en-stock ».
+ * La mini-pelle 1,5 t suit automatiquement le stock de l'offre complète
+ * (src/data/grandSlam.ts) et n'a pas besoin d'être listée.
+ *
+ * Mini-pelles 1 t moteur Koop et moissonneuses : en stock. Ajouter leur
+ * adresse (slug) ci-dessous dès que leurs fiches sont publiées.
  */
 export type ProductAvailability = {
   statut: "en-stock" | "sur-commande";
-  /** Délai de livraison maximum, en jours, si connu. */
-  delaiMaxJours?: number;
 };
 
+/** Délai maximum d'un produit sur commande, affiché sur l'offre complète. */
+export const ON_ORDER_MAX_DAYS = 60;
+
 export const productAvailabilityBySlug: Record<string, ProductAvailability> = {
-  // "ring-de-boxe-escamotable": { statut: "en-stock" },
-  // "chariot-elevateur-2-tonnes": { statut: "sur-commande", delaiMaxJours: 60 },
+  // "mini-pelle-1t-koop": { statut: "en-stock" },
+  // "moissonneuse-...": { statut: "en-stock" },
 };

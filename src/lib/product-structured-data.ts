@@ -1,6 +1,6 @@
 import { commercialPrice, type CommercialPriceInput } from "@/lib/commercial-pricing";
 import { grandSlamBySlug } from "@/data/grandSlam";
-import { productAvailabilityBySlug } from "@/data/productAvailability";
+import { ON_ORDER_MAX_DAYS, productAvailabilityBySlug } from "@/data/productAvailability";
 
 /**
  * Données produit (schema.org Product) des fiches /offres/[slug], lues par
@@ -12,9 +12,10 @@ import { productAvailabilityBySlug } from "@/data/productAvailability";
  *   que la zone offerte, sans inventer de tarif pour le reste ;
  * - politique de retour : page /livraison-retours (rétractation 14 jours pour
  *   les particuliers) ;
- * - disponibilité : uniquement quand on la connaît (stock réel de l'offre
- *   complète, ou src/data/productAvailability.ts). Sans information, le champ
- *   est omis plutôt que deviné.
+ * - disponibilité : sur commande (60 jours maximum) par défaut, en stock selon
+ *   l'offre complète ou src/data/productAvailability.ts ;
+ * - Merchant Center : diffusion limitée à la zone offerte (« Pas de livraison »
+ *   ailleurs), les forfaits hors zone restant internes aux devis.
  */
 
 export const SITE_URL = "https://paxsolutio.com";
@@ -35,12 +36,17 @@ function absoluteUrl(url: string) {
   return url.startsWith("http") ? url : `${SITE_URL}${url.startsWith("/") ? "" : "/"}${url}`;
 }
 
-function availabilityFor(slug: string) {
+export function availabilityFor(slug: string): "en-stock" | "sur-commande" {
   const stock = grandSlamBySlug[slug]?.stock;
-  if (stock) return stock.available > 0 ? "https://schema.org/InStock" : "https://schema.org/BackOrder";
-  const declared = productAvailabilityBySlug[slug];
-  if (!declared) return undefined;
-  return declared.statut === "en-stock" ? "https://schema.org/InStock" : "https://schema.org/BackOrder";
+  if (stock) return stock.available > 0 ? "en-stock" : "sur-commande";
+  return productAvailabilityBySlug[slug]?.statut ?? "sur-commande";
+}
+
+/** Date au plus tard d'un produit sur commande (aujourd'hui + 60 jours). */
+function onOrderDate(now = new Date()) {
+  const d = new Date(now);
+  d.setDate(d.getDate() + ON_ORDER_MAX_DAYS);
+  return d.toISOString().slice(0, 10);
 }
 
 export function buildProductStructuredData(offer: ProductOfferInput, images: string[]) {
@@ -49,8 +55,7 @@ export function buildProductStructuredData(offer: ProductOfferInput, images: str
   if (price.amount === null || images.length === 0) return null;
 
   const url = `${SITE_URL}/offres/${offer.slug}`;
-  const availability = availabilityFor(offer.slug);
-  const inStock = availability === "https://schema.org/InStock";
+  const inStock = availabilityFor(offer.slug) === "en-stock";
 
   return {
     "@context": "https://schema.org",
@@ -66,7 +71,8 @@ export function buildProductStructuredData(offer: ProductOfferInput, images: str
       price: price.amount.toFixed(2),
       priceCurrency: "EUR",
       itemCondition: "https://schema.org/NewCondition",
-      ...(availability ? { availability } : {}),
+      availability: inStock ? "https://schema.org/InStock" : "https://schema.org/BackOrder",
+      ...(inStock ? {} : { availabilityStarts: onOrderDate() }),
       seller: { "@type": "Organization", name: "PaxSolutio", url: SITE_URL },
       shippingDetails: {
         "@type": "OfferShippingDetails",

@@ -10,7 +10,8 @@ import { orderSpecifications } from "@/lib/offer-specs";
 import GrandSlamOffer from "@/components/offers/GrandSlamOffer";
 import { grandSlamBySlug } from "@/data/grandSlam";
 import { offerHighlightsBySlug, type OfferHighlight } from "@/data/offerHighlights";
-import { buildProductStructuredData } from "@/lib/product-structured-data";
+import { availabilityFor, buildProductStructuredData } from "@/lib/product-structured-data";
+import { ON_ORDER_MAX_DAYS } from "@/data/productAvailability";
 
 import type {
     Metadata,
@@ -209,6 +210,18 @@ export default async function OfferPage({
 
                         <div className="mt-8 rounded-[28px] border border-slate-200 bg-white p-6 shadow-[0_14px_45px_rgba(15,23,42,0.06)]">
                             <OfferPrice offer={offer} />
+
+                            {price.amount !== null ? (
+                                <p className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#071B33]">
+                                    <span
+                                        aria-hidden="true"
+                                        className={`h-2.5 w-2.5 rounded-full ${availabilityFor(offer.slug) === "en-stock" ? "bg-[#16A36A]" : "bg-amber-500"}`}
+                                    />
+                                    {availabilityFor(offer.slug) === "en-stock"
+                                        ? "En stock"
+                                        : `Sur commande : livré sous ${ON_ORDER_MAX_DAYS} jours maximum`}
+                                </p>
+                            ) : null}
 
                             <p className="mt-4 text-xs leading-5 text-slate-500">
                                 {highlights
