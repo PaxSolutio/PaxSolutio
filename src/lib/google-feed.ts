@@ -1,4 +1,5 @@
 import { commercialPrice } from "@/lib/commercial-pricing";
+import { googleFeedExcludedSlugs } from "@/data/productAvailability";
 import {
   SITE_URL,
   absoluteUrl,
@@ -17,8 +18,18 @@ function xml(text: string) {
     .replace(/'/g, "&apos;");
 }
 
+/** Texte brut : sans HTML ni mise en forme Markdown (titres, gras, listes). */
 function plain(text: string) {
-  return text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  return text
+    .replace(/<[^>]*>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^\s{0,3}#{1,6}\s*/gm, "")
+    .replace(/^\s*[-*+]\s+/gm, "")
+    .replace(/(\*\*|__|\*|_|`)/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([,.])/g, "$1")
+    .trim();
 }
 
 export type FeedOffer = {
@@ -38,6 +49,7 @@ export type FeedOffer = {
 export function itemXml(offer: FeedOffer) {
   const price = commercialPrice(offer);
   if (price.amount === null || !offer.image_url) return null;
+  if (googleFeedExcludedSlugs.includes(offer.slug)) return null;
 
   const gallery = Array.isArray(offer.gallery_urls)
     ? (offer.gallery_urls.filter((u) => typeof u === "string" && u) as string[])

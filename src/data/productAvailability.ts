@@ -21,3 +21,14 @@ export const productAvailabilityBySlug: Record<string, ProductAvailability> = {
   // "mini-pelle-1t-koop": { statut: "en-stock" },
   // "moissonneuse-...": { statut: "en-stock" },
 };
+
+/**
+ * Offres exclues du flux Google Merchant Center (/flux-google.xml).
+ * Google n'accepte pas les véhicules à moteur destinés à la route (voitures,
+ * scooters, cyclomoteurs) dans l'onglet Shopping : ils seraient refusés.
+ * Les fiches restent visibles sur le site.
+ */
+export const googleFeedExcludedSlugs = [
+  "byd-seal-5-dmi",
+  "scooter-electrique-tailg-x51-mobilite-urbaine",
+];
