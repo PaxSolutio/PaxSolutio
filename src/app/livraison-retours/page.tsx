@@ -159,15 +159,16 @@ export default function DeliveryReturnsPage() {
         </section>
 
         <section>
-          <h2 className={h2}>5. Réclamations et médiation</h2>
+          <h2 className={h2}>5. Réclamations</h2>
           <p className="mt-3">
-            Pour toute réclamation, contactez-nous d&apos;abord via la{" "}
+            Pour toute réclamation, contactez-nous via la{" "}
             <Link href="/contact" className="font-semibold text-[#0d63f3]">
               page de contact
-            </Link>
-            . Si aucune solution n&apos;est trouvée, un particulier peut recourir gratuitement au médiateur de la
-            consommation : <strong>[NOM ET SITE DU MÉDIATEUR À COMPLÉTER]</strong>.
+            </Link>{" "}
+            ou par courrier à l&apos;adresse ci-dessus. Nous vous répondons dans les meilleurs délais.
           </p>
+          {/* À COMPLÉTER : coordonnées du médiateur de la consommation (obligation légale,
+              art. L612-1 du Code de la consommation) dès l'adhésion. */}
         </section>
 
         <section>
