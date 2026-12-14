@@ -19,7 +19,7 @@ export const ON_ORDER_MAX_DAYS = 60;
 
 export const productAvailabilityBySlug: Record<string, ProductAvailability> = {
   "canapes-premium-familial-cuir-tissus": { statut: "en-stock" },
-  // "mini-pelle-1t-koop": { statut: "en-stock" },
+  "mini-pelle-1t-koop": { statut: "en-stock" },
   // "moissonneuse-...": { statut: "en-stock" },
 };
 
