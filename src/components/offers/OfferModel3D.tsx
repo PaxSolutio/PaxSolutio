@@ -39,6 +39,8 @@ export default function OfferModel3D({ model }: { model: Model }) {
         <section id="vue-3d" className="mt-16 scroll-mt-24">
             <Script type="module" src={MODEL_VIEWER_SRC} strategy="lazyOnload" />
             <style>{`
+                model-viewer.pax-mv{display:block;width:100%;height:clamp(380px,48vw,640px);
+                    background:#fff;--poster-color:#fff}
                 .pax-hotspot{width:30px;height:30px;border-radius:999px;border:2px solid #fff;
                     background:#0d63f3;color:#fff;font-weight:800;font-size:13px;cursor:pointer;
                     box-shadow:0 4px 14px rgba(13,99,243,.45);transition:transform .15s,opacity .2s}
@@ -93,12 +95,14 @@ export default function OfferModel3D({ model }: { model: Model }) {
                             "auto-rotate": active ? undefined : true,
                             "auto-rotate-delay": "2500",
                             "rotation-per-second": "18deg",
-                            "camera-orbit": "35deg 75deg auto",
+                            "camera-orbit": "35deg 72deg 105%",
+                            "field-of-view": "28deg",
+                            "min-camera-orbit": "auto auto 60%",
                             "interaction-prompt": "auto",
                             "touch-action": "pan-y",
                             "shadow-intensity": "1",
                             exposure: "1.05",
-                            style: { width: "100%", aspectRatio: "5 / 4", background: "#ffffff" },
+                            className: "pax-mv",
                         },
                         ...hotspots
                     )}
