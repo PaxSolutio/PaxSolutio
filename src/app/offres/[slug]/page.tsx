@@ -5,6 +5,8 @@ import OfferGallery from "@/components/offers/OfferGallery";
 import OfferQuoteForm from "@/components/offers/OfferQuoteForm";
 import OfferPaymentBox from "@/components/offers/OfferPaymentBox";
 import OfferDeliveries from "@/components/offers/OfferDeliveries";
+import OfferModel3D from "@/components/offers/OfferModel3D";
+import { models3dBySlug } from "@/data/models3d";
 import { deliveryMediaBySlug } from "@/data/deliveries";
 import { orderSpecifications } from "@/lib/offer-specs";
 import GrandSlamOffer from "@/components/offers/GrandSlamOffer";
@@ -381,6 +383,10 @@ export default async function OfferPage({
                         </div>
                     </div>
                 </div>
+
+                {models3dBySlug[offer.slug] ? (
+                    <OfferModel3D model={models3dBySlug[offer.slug]} />
+                ) : null}
 
                 {(offer.short_description ||
                     offer.description) && (
