@@ -101,7 +101,9 @@ export default function OfferModel3D({ model }: { model: Model }) {
                             "interaction-prompt": "auto",
                             "touch-action": "pan-y",
                             "shadow-intensity": "1",
-                            exposure: "1.05",
+                            exposure: "1",
+                            "tone-mapping": "neutral",
+                            "environment-image": "neutral",
                             className: "pax-mv",
                         },
                         ...hotspots
