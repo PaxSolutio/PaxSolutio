@@ -17,11 +17,27 @@ export type ModelHotspot = {
   normal: string;
 };
 
+export type ModelAnimation = {
+  /** Nom du clip d'animation dans le GLB. */
+  clip: string;
+  /** Libellés du bouton : vers l'état final (replié) et retour. */
+  forwardLabel: string;
+  backwardLabel: string;
+  /** Libellés des deux extrémités du curseur. */
+  startLabel: string;
+  endLabel: string;
+};
+
 export type OfferModel3D = {
   src: string;
   poster: string;
   alt: string;
   hotspots: ModelHotspot[];
+  /** Titre de la section (par défaut « Faites-la tourner »). */
+  heading?: string;
+  /** Mention sous la vue (par défaut : modèle indicatif). */
+  note?: string;
+  animation?: ModelAnimation;
 };
 
 export const models3dBySlug: Record<string, OfferModel3D> = {
@@ -134,6 +150,64 @@ export const models3dBySlug: Record<string, OfferModel3D> = {
         text: "Marquage CE et moteur Stage V, certificats disponibles avant achat. Garantie 2 ans, plus 1 an offert sur la structure.",
         position: "0.451m -0.446m 0.389m",
         normal: "0 0 1",
+      },
+    ],
+  },
+  "ring-de-boxe-escamotable": {
+    src: "/modeles-3d/ring-escamotable.glb",
+    poster: "/modeles-3d/ring-escamotable-poster.webp",
+    alt: "Ring de boxe escamotable 5 × 5 m, modèle 3D animé : il se replie et se déplie",
+    heading: "Faites-le tourner, repliez-le",
+    note: "Modèle 3D schématique : l'animation montre le principe du repliage, le mécanisme réel peut différer.",
+    animation: {
+      clip: "repliage",
+      forwardLabel: "Replier le ring",
+      backwardLabel: "Déplier le ring",
+      startLabel: "Installé",
+      endLabel: "Replié",
+    },
+    hotspots: [
+      {
+        id: "coins",
+        title: "Coins aux couleurs du club",
+        text: "4 coussins d'angle avec le logo de votre club, inclus dans le prix. Logo au centre du tapis possible sur devis.",
+        position: "-2.5m 0.95m -2.5m",
+        normal: "-0.7 0 -0.7",
+      },
+      {
+        id: "cordes",
+        title: "4 cordes gainées",
+        text: "Cordes gainées avec 16 tendeurs et leurs 16 protections.",
+        position: "0m 0.95m -2.5m",
+        normal: "0 0 -1",
+      },
+      {
+        id: "structure",
+        title: "Structure acier sur roulettes",
+        text: "Pas besoin d'estrade : le ring repose directement sur le sol de la salle. Environ 500 kg, il se déplace sur ses roulettes.",
+        position: "2.5m 0.12m -2.5m",
+        normal: "0.7 0 -0.7",
+      },
+      {
+        id: "tapis",
+        title: "Tapis de sol 30 mm",
+        text: "Roll mat de 30 mm d'épaisseur. Il se roule pour le rangement.",
+        position: "0m 0.04m 0.6m",
+        normal: "0 1 0",
+      },
+      {
+        id: "repli",
+        title: "Côtés articulés",
+        text: "Le ring se replie sur lui-même : environ 1 m d'épaisseur, sur la longueur d'un côté. Installation en 1 heure à 3 ou 4 personnes.",
+        position: "-2.5m 0.7m 0m",
+        normal: "-1 0 0",
+      },
+      {
+        id: "tailles",
+        title: "Trois tailles",
+        text: "5 × 5 m avec une surface de combat de 4 × 4 m (prix affiché). Aussi en 4 × 4 m (surface 3 × 3 m) et 6 × 6 m, sur devis.",
+        position: "2.5m 1.45m 2.5m",
+        normal: "0.7 0.4 0.7",
       },
     ],
   },
