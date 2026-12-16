@@ -65,7 +65,11 @@ export default function Hero() {
               <span aria-hidden="true" className="tracking-[1px] text-[#E39B2D]">★★★★★</span>
               {googleRating.value} sur Google · {googleRating.count} avis
             </a>
-            <span>Entrepôt à Escaudain (59)</span>
+            <span>
+              Recherche fournisseur dès{" "}
+              <strong className="font-extrabold text-[#071B33]">49,99&nbsp;€</strong>
+            </span>
+            <span>Réponse sous 48&nbsp;h</span>
             <a href="#video" className="font-extrabold text-[#176BFF]">
               ▶ Voir la vidéo (1:35)
             </a>
