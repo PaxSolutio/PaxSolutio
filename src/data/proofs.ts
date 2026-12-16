@@ -46,6 +46,24 @@ export const deliveries: Delivery[] = [
 export const testimonials: Testimonial[] = [
   {
     quote:
+      "Vraiment très sérieux et professionnel, réactif et à l'écoute du client, je recommande Paxsolutio.",
+    author: "Valentin O.",
+    company: "Avis Google · 5/5 · décembre 2026",
+  },
+  {
+    quote:
+      "Transaction passé sans accrocs, j'ai commandé un pelleteuse de 1T et l'ait reçu dans les temps, avec la personnalisation souhaité, très professionnel",
+    author: "Dylan P.",
+    company: "Avis Google · 5/5 · décembre 2026",
+  },
+  {
+    quote:
+      "Nous avons effectué un achat assez important nous sommes hyper satisfait tant du professionnalisme que de la qualité de notre achat ainsi que du délai. Vous êtes a l'écoute, nous repasserons par vous c'est sur !",
+    author: "Sherazade",
+    company: "Avis Google · 5/5 · décembre 2026",
+  },
+  {
+    quote:
       "Merci pour votre professionnalisme et vos efficacité à rebondir à toutes éventualités et contraintes dues aux aléas du transport. Je recommande vivement et ce les yeux fermés.",
     author: "Aziza A.",
     company: "Avis Google · 5/5 · novembre 2026",
@@ -61,6 +79,20 @@ export const testimonials: Testimonial[] = [
     company: "Avis Google · 5/5 · août 2026",
   },
 ];
+
+/**
+ * Note et nombre d'avis de la fiche Google (relevés le 16 décembre 2026).
+ * À mettre à jour à chaque nouvel avis.
+ */
+export const googleRating = { value: "5/5", count: 7 };
+
+/** Avis mis en avant dans le haut de page (orthographe légèrement corrigée). */
+export const heroTestimonial = {
+  quote:
+    "Transaction passée sans accroc : j'ai commandé une pelleteuse de 1 t et je l'ai reçue dans les temps, avec la personnalisation souhaitée. Très professionnel.",
+  author: "Dylan P.",
+  meta: "Avis Google 5/5 · décembre 2026",
+};
 
 /** Fiche Google de PaxSolutio (avis clients). */
 export const googleReviewsUrl =

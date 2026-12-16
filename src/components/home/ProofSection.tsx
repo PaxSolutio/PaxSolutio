@@ -3,6 +3,7 @@ import Image from "next/image";
 import {
   commitments,
   deliveries,
+  googleRating,
   googleReviewsUrl,
   testimonials,
 } from "@/data/proofs";
@@ -14,7 +15,7 @@ import {
  */
 export default function ProofSection() {
   return (
-    <section className="bg-white py-12 lg:py-16">
+    <section id="avis" className="scroll-mt-28 bg-white py-12 lg:py-16">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#176BFF]">
           Nos engagements
@@ -63,7 +64,14 @@ export default function ProofSection() {
         )}
 
         {testimonials.length > 0 && (
-          <div className="-mx-6 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+          <p className="mt-10 flex flex-wrap items-center gap-2 text-base font-extrabold text-[#071B33]">
+            <span aria-hidden="true" className="tracking-[1px] text-[#E39B2D]">★★★★★</span>
+            {googleRating.value} sur Google · {googleRating.count} avis
+          </p>
+        )}
+
+        {testimonials.length > 0 && (
+          <div className="-mx-6 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
             {testimonials.map((testimonial) => (
               <blockquote key={testimonial.quote} className="w-[82%] shrink-0 snap-start rounded-2xl bg-[#F3F6FA] p-6 sm:w-auto">
                 <p className="text-sm leading-7 text-[#34465D]">« {testimonial.quote} »</p>

@@ -14,7 +14,7 @@ export type NavigationGroup = {
 
 export const navigation: NavigationGroup[] = [
   {
-    label: "Solutions",
+    label: "Sourcing en Chine",
     href: "/solutions",
 
     children: [
@@ -24,182 +24,132 @@ export const navigation: NavigationGroup[] = [
         description:
           "Recherche, comparaison et négociation avec des fabricants adaptés à votre projet.",
       },
-
-      {
-        label: "Accompagnement en Chine",
-        href: "/accompagnement-chine",
-        description:
-          "Visites d'usines et Foire de Canton 2027, en petit groupe, sur candidature.",
-      },
-
       {
         label: "Recherche fournisseurs",
         href: "/fournisseurs",
         description:
           "Identification et présélection de fabricants selon votre produit et vos volumes.",
       },
-
       {
         label: "Développement produit",
         href: "/developpement-produit",
         description:
-          "OEM, ODM, Private Label, personnalisation et échantillonnage.",
+          "Fabrication sur mesure, à votre marque (OEM, ODM, Private Label), échantillons.",
       },
-
       {
         label: "Contrôle qualité",
         href: "/controle-qualite",
         description:
           "Vérification fournisseur, audit usine et inspection des marchandises.",
       },
-
       {
         label: "Logistique internationale",
         href: "/logistique",
         description:
           "Transport maritime, aérien, ferroviaire et routier.",
       },
-
       {
-        label: "Dropshipping & Fulfillment",
+        label: "Import automobile",
+        href: "/sourcing-automobile",
+        description:
+          "Véhicules, pièces et accessoires importés de Chine.",
+      },
+      {
+        label: "Dropshipping & e-commerce",
         href: "/dropshipping",
         description:
-          "Stockage, préparation et expédition pour les activités e-commerce.",
+          "Stockage, préparation et expédition pour les boutiques en ligne.",
+      },
+      {
+        label: "Tous les secteurs",
+        href: "/secteurs",
+        description:
+          "Construction, mobilier, beauté, électronique, maison, textile…",
       },
     ],
   },
 
   {
-    label: "Automobile",
-    href: "/sourcing-automobile",
-  },
-
-  {
-    label: "Secteurs",
-    href: "/secteurs",
+    label: "Nos offres",
+    href: "/offres",
 
     children: [
       {
-        label: "Automobile",
-        href: "/secteurs/automobile",
+        label: "Engins de chantier & manutention",
+        href: "/engins",
         description:
-          "Véhicules, pièces, accessoires et équipements automobiles.",
+          "Mini-pelles 1 t et 1,5 t, broyeurs radiocommandés, chariots élévateurs.",
       },
-
       {
-        label: "Machines & Construction",
-        href: "/secteurs/construction",
-        description:
-          "Engins de chantier, machines et équipements professionnels.",
+        label: "Scooter électrique TailG X51",
+        href: "/offres/scooter-electrique-tailg-x51-mobilite-urbaine",
+        description: "Mobilité urbaine électrique.",
       },
-
       {
-        label: "Mobilier",
-        href: "/secteurs/mobilier",
-        description:
-          "Canapés, mobilier professionnel, hôtelier et sur mesure.",
+        label: "Canapés premium",
+        href: "/offres/canapes-premium-familial-cuir-tissus",
+        description: "Cuir ou tissu, à voir et essayer à l'entrepôt d'Escaudain.",
       },
-
       {
-        label: "Beauté & Esthétique",
-        href: "/secteurs/beaute",
-        description:
-          "Machines esthétiques, mobilier, accessoires et consommables.",
+        label: "Ring de boxe escamotable",
+        href: "/offres/ring-de-boxe-escamotable",
+        description: "5 × 5 m, pliant sur roulettes, logo du club inclus.",
       },
-
       {
-        label: "Électronique",
-        href: "/secteurs/electronique",
-        description:
-          "Produits électroniques, accessoires et projets OEM / ODM.",
-      },
-
-      {
-        label: "Maison & Électroménager",
-        href: "/secteurs/maison",
-        description:
-          "Électroménager, décoration, cuisine et produits lifestyle.",
-      },
-
-      {
-        label: "Textile & Fashion",
-        href: "/secteurs/textile",
-        description:
-          "Vêtements, accessoires, chaussures et Private Label.",
-      },
-
-      {
-        label: "E-commerce",
-        href: "/secteurs/ecommerce",
-        description:
-          "Produits marketplace, Private Label et supply chain e-commerce.",
+        label: "Toutes nos offres",
+        href: "/offres",
+        description: "Produits en stock et sur commande, prix affichés.",
       },
     ],
   },
 
   {
-    label: "Ressources",
-    href: "/ressources",
-
-    children: [
-      {label: "Avancement de mon projet", href: "/suivi", description: "Consulter les étapes et l’estimation renseignées par votre gestionnaire."},
-      {
-        label: "Nouveautés & opportunités",
-        href: "/nouveautes",
-        description:
-          "Actualités sourcing, opportunités produits, réglementation et contenus terrain.",
-      },
-
-      {
-        label: "Trouver un fournisseur en Chine",
-        href: "/ressources/trouver-fournisseur-fiable-chine",
-        description:
-          "Les critères essentiels pour rechercher et vérifier un fabricant.",
-      },
-
-      {
-        label: "Calculer un coût d'import",
-        href: "/ressources/calculer-cout-revient-import",
-        description:
-          "Prix fournisseur, transport, douane et frais annexes.",
-      },
-
-      {
-        label: "FOB, EXW ou CIF",
-        href: "/ressources/fob-exw-cif-differences",
-        description:
-          "Comprendre les principaux Incoterms utilisés à l'import.",
-      },
-
-      {
-        label: "Importer une voiture de Chine",
-        href: "/ressources/importer-voiture-chine",
-        description:
-          "Recherche du véhicule, export et transport international.",
-      },
-
-      {
-        label: "Contrôle avant expédition",
-        href: "/ressources/controle-qualite-avant-expedition",
-        description:
-          "Pourquoi vérifier une commande avant son départ.",
-      },
-
-      {
-        label: "FCL ou LCL",
-        href: "/ressources/fcl-lcl-differences",
-        description:
-          "Conteneur complet ou groupage maritime.",
-      },
-    ],
+    label: "Accompagnement en Chine",
+    href: "/accompagnement-chine",
   },
 
   {
     label: "Le Business Club",
     href: businessClubUrl,
   },
+
   {
     label: "À propos",
     href: "/a-propos",
+
+    children: [
+      {
+        label: "Qui sommes-nous",
+        href: "/a-propos",
+        description: "PaxSolutio, entre Escaudain et la Chine.",
+      },
+      {
+        label: "Avis clients",
+        href: "/#avis",
+        description: "Ce que disent nos clients sur Google.",
+      },
+      {
+        label: "Avancement de mon projet",
+        href: "/suivi",
+        description: "Consulter les étapes et l’estimation renseignées par votre gestionnaire.",
+      },
+      {
+        label: "Nouveautés & opportunités",
+        href: "/nouveautes",
+        description:
+          "Actualités sourcing, opportunités produits, réglementation et contenus terrain.",
+      },
+      {
+        label: "Guides import",
+        href: "/ressources",
+        description:
+          "Trouver un fournisseur, calculer un coût d'import, Incoterms, contrôle avant expédition…",
+      },
+      {
+        label: "Contact",
+        href: "/contact",
+        description: "Une question ? Écrivez-nous.",
+      },
+    ],
   },
 ];

@@ -1,8 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
-import HeroQuickLinks from "./HeroQuickLinks";
-import HeroVideo from "./HeroVideo";
+
+import { googleRating, googleReviewsUrl, heroTestimonial } from "@/data/proofs";
 import styles from "./Hero.module.css";
 
+/*
+ * Haut de page : une promesse claire, deux actions, une preuve.
+ * - Le mot-clé « Sourcing en Chine » reste en tête du titre (référencement).
+ * - Deux boutons seulement : le projet (action principale) et les produits en stock.
+ * - Preuve immédiate : photo réelle d'un déchargement à Escaudain + avis Google.
+ * La vidéo de présentation est déplacée juste en dessous (section #video).
+ */
 export default function Hero() {
   return (
     <section className={styles.hero}>
@@ -15,21 +23,19 @@ export default function Hero() {
             <span className="h-2 w-2 rounded-full bg-[#176BFF]" />
 
             <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#48617F]">
-              Sourcing Chine • Contrôle qualité • Logistique internationale
+              Interlocuteur en France · Présence en Chine
             </span>
           </div>
 
           <h1 className={styles.title}>
-            Votre sourcing en Chine,
-            <br />
-            du fournisseur à
-            <span className="text-[#176BFF]"> la livraison.</span>
+            Sourcing en Chine : on trouve l&apos;usine, on la vérifie,
+            <span className="text-[#176BFF]"> on livre chez vous.</span>
           </h1>
 
           <p className={styles.description}>
-            Du sourcing en Chine à votre livraison : recherche de fournisseurs,
-            engins de chantier et de manutention, contrôle qualité, import
-            automobile et transport international.
+            Vous voulez acheter en direct en Chine sans y aller ni prendre de
+            risque&nbsp;? Nous trouvons et contrôlons vos fournisseurs, négocions
+            les prix et organisons le transport jusqu&apos;à votre porte.
           </p>
 
           <div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row">
@@ -42,26 +48,60 @@ export default function Hero() {
             </Link>
 
             <Link
-              href="#solutions"
+              href="/offres"
               className="inline-flex min-h-14 items-center justify-center rounded-xl border border-[#DDE5EF] bg-white px-7 text-sm font-extrabold text-[#071B33] transition duration-200 hover:border-[#B9C7D8] hover:bg-[#F8FAFC]"
             >
-              Découvrir nos solutions
+              Voir nos produits en stock
             </Link>
           </div>
 
-          <HeroQuickLinks />
-
-          <div className="hero-credentials mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[#657386]">
-            <span>✓ Sourcing B2B</span>
-            <span>✓ Engins & manutention</span>
-            <span>✓ Automobile</span>
-            <span>✓ Private Label</span>
-            <span>✓ Import international</span>
+          <div className="hero-credentials mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-[#657386]">
+            <a
+              href={googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-extrabold text-[#071B33] hover:text-[#176BFF]"
+            >
+              <span aria-hidden="true" className="tracking-[1px] text-[#E39B2D]">★★★★★</span>
+              {googleRating.value} sur Google · {googleRating.count} avis
+            </a>
+            <span>Entrepôt à Escaudain (59)</span>
+            <a href="#video" className="font-extrabold text-[#176BFF]">
+              ▶ Voir la vidéo (1:35)
+            </a>
           </div>
         </div>
 
         <div className={styles.media}>
-          <HeroVideo />
+          <div className="flex w-full max-w-[580px] flex-col gap-4">
+            <figure className="relative m-0 overflow-hidden rounded-[24px] bg-[#EAF2FF] shadow-[0_24px_60px_rgba(7,27,51,0.12)]">
+              <Image
+                src="/livraisons/dechargement-escaudain.webp"
+                alt="Déchargement d'un conteneur au chariot élévateur, avec une mini-pelle emballée, à l'entrepôt PaxSolutio d'Escaudain"
+                width={1600}
+                height={1200}
+                priority
+                sizes="(max-width: 1023px) 100vw, 580px"
+                className="aspect-[4/3] h-auto w-full object-cover"
+              />
+              <figcaption className="absolute bottom-3 left-3 right-3 inline-flex w-fit items-center gap-2 rounded-full bg-[#071B33]/85 px-4 py-2 text-[13px] font-bold text-white sm:bottom-4 sm:left-4">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                Déchargement à notre entrepôt basé à Escaudain
+              </figcaption>
+            </figure>
+
+            <figure className="m-0 rounded-[18px] border border-[#E2E8F0] bg-white px-5 py-4 shadow-[0_14px_40px_rgba(15,23,42,0.06)]">
+              <blockquote className="m-0 text-[15px] leading-6 text-[#071B33]">
+                « {heroTestimonial.quote} »
+              </blockquote>
+              <figcaption className="mt-2 text-[13px] font-bold text-[#657386]">
+                {heroTestimonial.author} · {heroTestimonial.meta}
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
