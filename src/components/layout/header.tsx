@@ -16,7 +16,7 @@ function DesktopMegaMenu({
   align = "center",
 }: {
   item: NavigationItem;
-  align?: "left" | "center";
+  align?: "left" | "center" | "right";
 }) {
   if (!item.children) return null;
 
@@ -32,7 +32,7 @@ function DesktopMegaMenu({
         invisible absolute top-full
         z-[120]
         w-[min(820px,calc(100vw-2rem))] pt-5
-        ${align === "left" ? "-left-6" : "left-1/2 -translate-x-1/2"}
+        ${align === "left" ? "-left-6" : align === "right" ? "-right-6" : "left-1/2 -translate-x-1/2"}
         opacity-0 translate-y-2
         transition-all duration-200
         group-hover:visible
@@ -262,7 +262,7 @@ export default function Header() {
                     </svg>
                   </Link>
 
-                  <DesktopMegaMenu item={item} align={item === navigation[0] ? "left" : "center"} />
+                  <DesktopMegaMenu item={item} align={item === navigation[0] ? "left" : item === navigation[navigation.length - 1] ? "right" : "center"} />
                 </div>
               ) : (
                 <Link
@@ -281,7 +281,7 @@ export default function Header() {
               href="/#project"
               className="inline-flex min-h-12 items-center rounded-xl bg-[#176BFF] px-5 text-sm font-bold !text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#0F5BE0]"
             >
-              Démarrer un projet
+              Présenter mon projet
             </Link>
           </div>
 
@@ -460,7 +460,7 @@ export default function Header() {
             onClick={closeMobileMenu}
             className="mt-8 flex min-h-14 w-full items-center justify-center rounded-xl bg-[#176BFF] px-6 text-sm font-extrabold text-white"
           >
-            Démarrer un projet
+            Présenter mon projet
           </Link>
 
           <div className="mt-8 flex flex-wrap gap-3">

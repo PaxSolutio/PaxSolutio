@@ -7,7 +7,7 @@ import Footer from "@/components/layout/Footer";
 import LatestNewsSection from "@/components/home/LatestNewsSection";
 
 import Hero from "@/components/home/hero";
-import TrustBar from "@/components/home/trustbar";
+import HowItWorksSection from "@/components/home/HowItWorksSection";
 import ServicesGrid from "@/components/home/servicesgrid";
 import ProcessTimeline from "@/components/home/processtimeline";
 import ProjectForm from "@/components/home/ProjectForm";
@@ -38,9 +38,9 @@ export default function Home() {
     <main>
       <Header />
 
-      {/* 1. Promesse, vidéo et accès rapides (dont Engins) */}
+      {/* 1. Promesse, photo réelle et avis ; puis 4 étapes + vidéo */}
       <Hero />
-      <TrustBar />
+      <HowItWorksSection />
 
       {/* 2. Offres commerciales (vitrine inchangée) */}
       <FeaturedOffersSection />
@@ -62,7 +62,8 @@ export default function Home() {
 
       {/*
        * Retirés de l'accueil (fichiers conservés) :
-       * - FounderVideoSection : la vidéo est désormais dans le hero ;
+       * - FounderVideoSection : la vidéo est dans « Comment ça marche » ;
+       * - TrustBar, HeroQuickLinks : remplacés par « Comment ça marche » et le menu « Nos offres » ;
        * - SupplierNetwork : contenu disponible sur /fournisseurs ;
        * - BusinessClubSection : accessible via l'onglet « Le Business Club »
        *   du menu et le pied de page ;
