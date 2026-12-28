@@ -1023,14 +1023,14 @@ html:not(.x_):not(.x_) .pg-site a.btn[href^="tel:"]:hover{background:#E57D17!imp
 html:not(.x_):not(.x_) .pg-site a[href^="https://wa.me"]:not(.btn) svg{color:#1FA855}
 html:not(.x_):not(.x_) .pg-site a[href^="tel:"]:not(.btn) svg{color:#E07B12}
 html:not(.x_):not(.x_) .pg-site a.wa_{color:#128C4A}
-html:not(.x_):not(.x_) .pg-site .acces a[data-route$="/engins"]{background:#F2C230;color:#10243B;border-color:#F2C230}
-html:not(.x_):not(.x_) .pg-site .acces a[data-route$="/engins"] .ic{color:#10243B}
+html:not(.x_):not(.x_) .pg-site .acces a[href$="/engins"]{background:#F2C230;color:#10243B;border-color:#F2C230}
+html:not(.x_):not(.x_) .pg-site .acces a[href$="/engins"] .ic{color:#10243B}
 html:not(.x_):not(.x_) .pg-site .acces a[href="#offres"]{background:#F9FAFA;color:#10243B;border-color:#F9FAFA}
 html:not(.x_):not(.x_) .pg-site .acces a[href="#offres"] .ic{color:#176BFF;transform-origin:30% 30%;animation:eti_ 3.2s ease-in-out infinite}
 html:not(.x_):not(.x_) .pg-site .acces a[href="#offres"]{animation:hal_ 2.4s ease-out infinite}
 @keyframes hal_{0%{box-shadow:0 12px 28px -14px rgba(4,12,26,.7),0 0 0 0 rgba(23,107,255,.75)}70%{box-shadow:0 12px 28px -14px rgba(4,12,26,.7),0 0 0 12px rgba(23,107,255,0)}100%{box-shadow:0 12px 28px -14px rgba(4,12,26,.7),0 0 0 0 rgba(23,107,255,0)}}
 @keyframes eti_{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}84%{transform:rotate(10deg)}92%{transform:rotate(-5deg)}}
-html:not(.x_):not(.x_) .pg-site .acces a[data-route$="/engins"]:hover{background:#FFD34D}
+html:not(.x_):not(.x_) .pg-site .acces a[href$="/engins"]:hover{background:#FFD34D}
 html:not(.x_):not(.x_) .pg-site .acces a[href="#offres"]:hover{background:#fff}
 html:not(.x_):not(.x_) .pg-site .uti button.ln[data-devis]{background:#176BFF;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:0 22px;min-height:44px;font-weight:600;cursor:pointer;transition:background .2s}
 html:not(.x_):not(.x_) .pg-site .uti button.ln[data-devis]:hover{background:#0F5BE0}
@@ -1240,3 +1240,5 @@ html .pg-site .barre .act button.rp_, html .pg-site .barre.inv:not(.plein) .act 
 @media (prefers-reduced-motion:reduce){.pg-site .nof-c, .pg-site .nof-c .nof-im img, .pg-site .nof-fi img{transition:none}}
 .pg-site .ofv{margin-top:clamp(56px,6.4vw,110px)}
 .pg-site #ofv-f{display:block;width:100%;height:1400px;border:0;background:transparent}
+@font-face{font-family:'Bricolage Grotesque';src:url(/site/of/fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+.pg-site #ofv-host{display:block}
