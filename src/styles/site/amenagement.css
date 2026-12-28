@@ -1,0 +1,30 @@
+/* Page amenagement du nouveau design, reprise de la maquette validée. */
+#app[data-pre]{visibility:hidden}
+/* Annule, dans les pages du nouveau design, les styles de base de l'ancien site (Tailwind)
+   pour retrouver exactement le rendu de la maquette. Les icônes et images gardent leurs attributs. */
+:where(.pg-site) :where(*:not(svg, svg *, img, video, canvas, iframe, picture, source), *::before, *::after){all:revert}
+:where(.pg-site) :where(svg, img, video, canvas, iframe){display:revert;vertical-align:revert}
+body{margin:0;background:#15110e}
+.pg-site a{color:#efe6da;text-decoration:none}
+.pg-site a:hover{color:#d9c2a2}
+.pg-site button, .pg-site select, .pg-site input{font-family:inherit}
+.pg-site button:focus-visible, .pg-site a:focus-visible, .pg-site select:focus-visible, .pg-site input:focus-visible, .pg-site summary:focus-visible{outline:2px solid #d9c2a2;outline-offset:3px}
+.pg-site summary{list-style:none}
+.pg-site summary::-webkit-details-marker{display:none}
+.pg-site .card img{transition:transform .6s ease}
+.pg-site .card:hover img{transform:scale(1.04)}
+.pg-site .btn{transition:background .2s}
+.pg-site .btn:hover{background:#dfcbae;color:#17120e}
+@media (max-width:720px){.pg-site .gal{flex-direction:column !important;height:auto !important}
+.pg-site .grd{width:100% !important;max-width:none !important;height:auto !important;max-height:480px}
+.pg-site .vig{flex:none !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:8px !important}
+.pg-site .vig button{height:92px}
+.pg-site .mtr{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:18px 12px !important;font-size:15px}
+.pg-site .himg{top:auto !important;bottom:0;height:56% !important;object-position:80% 100% !important}
+.pg-site .vt{display:none}
+.pg-site .von, .pg-site .vc{display:block;font-size:10px !important}
+.pg-site .links{display:none !important}
+.pg-site .hero{height:690px !important}
+.pg-site .shade{background:linear-gradient(180deg,rgba(18,14,11,.92) 0%,rgba(18,14,11,.94) 43%,rgba(18,14,11,0) 62%) !important}
+.pg-site .htxt{justify-content:flex-start !important;padding-top:112px !important}}
+@media (prefers-reduced-motion:reduce){.pg-site *{transition:none !important}}

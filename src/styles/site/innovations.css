@@ -1,0 +1,48 @@
+/* Page innovations du nouveau design, reprise de la maquette validée. */
+#app[data-pre]{visibility:hidden}
+/* Annule, dans les pages du nouveau design, les styles de base de l'ancien site (Tailwind)
+   pour retrouver exactement le rendu de la maquette. Les icônes et images gardent leurs attributs. */
+:where(.pg-site) :where(*:not(svg, svg *, img, video, canvas, iframe, picture, source), *::before, *::after){all:revert}
+:where(.pg-site) :where(svg, img, video, canvas, iframe){display:revert;vertical-align:revert}
+body{margin:0;background:#e9edf0}
+.pg-site a{color:#071b33}
+.pg-site a:hover{color:#c94a0c}
+.pg-site .q{background-color:#e9edf0;background-image:linear-gradient(rgba(7,27,51,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(7,27,51,.07) 1px,transparent 1px);background-size:40px 40px}
+.pg-site .C{font-family:"Barlow Condensed",Arial Narrow,sans-serif}
+.pg-site button{font-family:inherit;cursor:pointer}
+.pg-site button:focus-visible, .pg-site a:focus-visible, .pg-site select:focus-visible, .pg-site input:focus-visible{outline:3px solid #176bff;outline-offset:2px}
+.pg-site .rep{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #071b33;background:#fff;color:#071b33;font:700 16px "Barlow Condensed",sans-serif;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .2s}
+.pg-site .rep:hover{transform:scale(1.12)}
+.pg-site .rep[aria-pressed=true]{background:#c94a0c;border-color:#c94a0c;color:#fff}
+.pg-site .rep::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(7,27,51,.35)}
+.pg-site .tab{min-height:44px;padding:0 18px;border:1px solid #071b33;background:transparent;color:#071b33;font-weight:600;font-size:16px}
+.pg-site .tab[aria-pressed=true]{background:#071b33;color:#fff}
+.pg-site .card{display:flex;flex-direction:column;text-align:left;padding:18px;border:1px solid rgba(7,27,51,.25);background:rgba(255,255,255,.55);color:#071b33;font-size:16px;line-height:1.4;transition:border-color .2s,background .2s}
+.pg-site .card:hover{background:#fff;border-color:#071b33}
+.pg-site .card[aria-pressed=true]{background:#fff;border:2px solid #c94a0c;padding:17px}
+.pg-site .img{display:flex;align-items:flex-end;justify-content:center;height:170px;margin-bottom:14px}
+.pg-site .img img{max-width:100%;max-height:170px}
+.pg-site .bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:2px;background:#c94a0c;color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+.pg-site .bt:hover{background:#a83c08;color:#fff}
+.pg-site .bt2{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:1px solid #071b33;border-radius:2px;background:transparent;color:#071b33;font-weight:600;font-size:17px;text-decoration:none}
+.pg-site .bt2:hover{background:#071b33;color:#fff}
+.pg-site .tr{background:#fff1c4;color:#5a4300;padding:0 4px}
+.pg-site .row{display:grid;grid-template-columns:minmax(150px,.8fr) repeat(3,minmax(0,1fr));gap:20px;padding:15px 0;border-top:1px solid rgba(7,27,51,.2);font-size:16px}
+.pg-site select{width:100%;min-height:46px;padding:0 10px;border:1px solid #071b33;border-radius:2px;background:#fff;color:#071b33;font:600 16px "Barlow",sans-serif}
+.pg-site .demo *{transform-box:fill-box}
+@keyframes rx{0%{transform:scaleX(0)}75%,100%{transform:scaleX(1)}}
+@keyframes ry{0%{transform:scaleY(0)}75%,100%{transform:scaleY(1)}}
+@keyframes mx{0%{transform:translateX(0)}75%,100%{transform:translateX(var(--d))}}
+@keyframes my{0%{transform:translateY(0)}75%,100%{transform:translateY(var(--d))}}
+@keyframes md{0%{transform:translate(0,0)}75%,100%{transform:translate(300px,-150px)}}
+.pg-site .ax{animation:rx 6s linear infinite;transform-origin:left center}
+.pg-site .ay{animation:ry 6s linear infinite;transform-origin:center bottom}
+.pg-site .tx{animation:mx 6s linear infinite}
+.pg-site .ty{animation:my 6s linear infinite}
+.pg-site .td{animation:md 6s steps(6) infinite}
+@media (prefers-reduced-motion:reduce){.pg-site .ax, .pg-site .ay, .pg-site .tx, .pg-site .ty, .pg-site .td{animation:none}}
+@media (max-width:860px){.pg-site .g2{grid-template-columns:minmax(0,1fr)!important}
+.pg-site .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;font-size:15px}
+.pg-site .row>span:first-child{grid-column:1/-1;font-weight:600}
+.pg-site .nav{display:none!important}
+.pg-site .H1{font-size:38px!important}}

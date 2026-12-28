@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-
-import MachineLandingPage from "@/components/machines/MachineLandingPage";
+import "@fontsource/anton/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-700.css";
+import "@/styles/site/engins.css";
+import SitePage from "@/components/site/SitePage";
+import { ENGINS_AVANT_PIED } from "@/content/site/engins";
 import { machineCategories } from "@/data/machines";
 
+/* Adresse conservée pour le référencement : même titre qu'avant, la page Engins s'ouvre sur la bonne section. */
 const category = machineCategories.find((item) => item.slug === "chariots-elevateurs");
 
 export const metadata: Metadata = category
@@ -21,9 +25,7 @@ export const metadata: Metadata = category
   : {};
 
 export default function Page() {
-  if (!category) {
-    notFound();
-  }
-
-  return <MachineLandingPage category={category} />;
+  return (
+    <SitePage slug="engins" before={ENGINS_AVANT_PIED} scripts={[{ src: "/site/engins/app.js", module: true }]} scrollTo="manutention" />
+  );
 }

@@ -1,0 +1,50 @@
+/* Page equipements-sportifs du nouveau design, reprise de la maquette validée. */
+#app[data-pre]{visibility:hidden}
+/* Annule, dans les pages du nouveau design, les styles de base de l'ancien site (Tailwind)
+   pour retrouver exactement le rendu de la maquette. Les icônes et images gardent leurs attributs. */
+:where(.pg-site) :where(*:not(svg, svg *, img, video, canvas, iframe, picture, source), *::before, *::after){all:revert}
+:where(.pg-site) :where(svg, img, video, canvas, iframe){display:revert;vertical-align:revert}
+body{margin:0}
+.pg-site a{color:inherit}
+.pg-site button{font-family:inherit;cursor:pointer;color:inherit}
+.pg-site a:focus-visible, .pg-site button:focus-visible, .pg-site summary:focus-visible, .pg-site canvas:focus-visible{outline:3px solid #ffd24a;outline-offset:3px}
+.pg-site .gl{font-family:Barlow,system-ui,sans-serif;color:#f1ede4;background:#0b0b0d}
+.pg-site .gl-h{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+.pg-site .gl-k{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:15px}
+.pg-site .gl-out{color:transparent;-webkit-text-stroke:1.5px rgba(241,237,228,.5)}
+.pg-site .gl-cv{display:block;width:100%;height:auto;aspect-ratio:3/2;cursor:grab;touch-action:pan-y}
+.pg-site .gl-cv:active{cursor:grabbing}
+.pg-site .gl-stage{position:relative;border-radius:4px;overflow:hidden;background:radial-gradient(ellipse 52% 34% at 50% 70%,#f2efe8 0%,#d4d1c9 48%,rgba(60,58,56,0) 100%),radial-gradient(ellipse 70% 90% at 50% 20%,#3a3936 0%,#151518 70%)}
+.pg-site .gl-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,244,214,.10),rgba(255,244,214,0) 45%)}
+.pg-site .gl-step{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:12px 14px 14px;border:0;border-top:3px solid #34343a;background:transparent;text-align:left;transition:border-color .3s ease,background .3s ease}
+.pg-site .gl-step[aria-current=true]{border-top-color:var(--c,#e0322f);background:rgba(255,255,255,.05)}
+.pg-site .gl-prog{display:block;height:3px;background:var(--c,#e0322f);transform-origin:left;transform:scaleX(0)}
+.pg-site .gl-pp{width:44px;height:44px;border-radius:50%;border:1.5px solid #5a5a62;background:transparent;font-size:12px}
+.pg-site .gl-pp:hover{border-color:#f1ede4}
+.pg-site .gl-wa{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:3px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none}
+.pg-site .gl-call{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:3px;background:#f07a1a;color:#fff;font-weight:700;text-decoration:none}
+.pg-site .gl-bout{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:center;width:100%;min-height:64px;padding:12px 16px;border:0;border-left:3px solid transparent;background:rgba(255,255,255,.03);text-align:left;transition:background .3s ease,border-color .3s ease}
+.pg-site .gl-bout[aria-pressed=true]{background:rgba(255,255,255,.09);border-left-color:var(--c)}
+.pg-site .gl-size{min-height:44px;padding:0 16px;border:1.5px solid #3a3a42;border-radius:3px;background:transparent;font:700 17px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.pg-site .gl-size[aria-pressed=true]{background:#f1ede4;color:#0b0b0d;border-color:#f1ede4}
+.pg-site .gl-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:44px;padding:20px 0;font-size:19px;font-weight:600}
+.pg-site .gl-faq summary::-webkit-details-marker{display:none}
+.pg-site .gl-faq summary::after{content:"+";font:700 30px "Barlow Condensed",sans-serif;color:#e0322f;transition:transform .3s ease}
+.pg-site .gl-faq details[open] summary::after{transform:rotate(45deg)}
+.pg-site .gl-ph img{transition:transform .8s ease}
+.pg-site .gl-ph:hover img{transform:scale(1.05)}
+.pg-site [data-rv]{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.pg-site [data-pre]{opacity:0;transform:translateY(34px)}
+.pg-site .gl-tbl{border-collapse:separate;border-spacing:0;overflow:clip}
+.pg-site .gl-ropes{display:flex;flex-direction:column;gap:5px}
+.pg-site .gl-ropes i{display:block;height:5px;border-radius:3px}
+@keyframes glPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.pg-site .gl-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e0322f;animation:glPulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.pg-site [data-rv], .pg-site .gl-step, .pg-site .gl-ph img{transition:none}
+.pg-site .gl-live{animation:none}}
+@media (max-width:900px){.pg-site .gl-row{flex-direction:column!important}
+.pg-site .gl-g3{grid-template-columns:minmax(0,1fr)!important}
+.pg-site .gl-g5{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pg-site .gl-big{font-size:64px!important}
+.pg-site .gl-nav{display:none!important}
+.pg-site .gl-tbl{font-size:14px}}

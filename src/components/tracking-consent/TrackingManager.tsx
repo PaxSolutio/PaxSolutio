@@ -89,7 +89,7 @@ export default function TrackingManager() {
       role="dialog"
       aria-modal="false"
       aria-labelledby="pax-cookies-titre"
-      className="fixed inset-x-3 bottom-3 z-[95] mx-auto max-w-[560px] rounded-2xl border border-[#DDE5EF] bg-white p-5 shadow-[0_20px_60px_rgba(7,27,51,0.22)] sm:bottom-5 sm:left-5 sm:right-auto sm:mx-0"
+      className="fixed inset-x-3 bottom-3 z-[2000] mx-auto max-w-[560px] rounded-2xl border border-[#DDE5EF] bg-white p-5 shadow-[0_20px_60px_rgba(7,27,51,0.22)] sm:bottom-5 sm:left-5 sm:right-auto sm:mx-0"
     >
       <p id="pax-cookies-titre" className="text-base font-extrabold text-[#071B33]">
         Cookies et mesure d&apos;audience
