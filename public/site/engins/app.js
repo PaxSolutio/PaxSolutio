@@ -18,7 +18,7 @@ const MP = [
 ];
 const HM = [
   { id: 'chel', k: 0.82, name: 'Chariot électrique', img: '/site/engins/img/c_ch_elec.webp', sz: 1, sub: '1 à 4,5 t · batterie plomb ou lithium', txt: 'Silencieux et sans émission : entrepôt, magasin, agroalimentaire.', b: ['Capacité de 1 à 4,5 t', 'Batterie plomb ou lithium'], prix: 'Sur devis', stock: 'Sur commande', u: ['lev'], e: ['el'] },
-  { id: 'chdi', k: 0.86, name: 'Chariot diesel', img: '/site/engins/img/c_ch_diesel.webp', sz: 1, sub: '2 à 6 t · levée 3 m', txt: 'Puissant et endurant pour les cours, quais et zones extérieures.', b: ['Capacité de 2 à 6 t', "Levée standard 3 m, options jusqu'à 6 m", 'Chariot 2 t (2 000 kg, levée 3 m) : 6 999 €'], prix: '2 t : 6 999 €', best: true, stock: 'Sur commande', u: ['lev'], e: ['th'] },
+  { id: 'chdi', k: 0.86, name: 'Chariot diesel', img: '/site/engins/img/c_ch_diesel.webp', sz: 1, sub: '2 à 6 t · levée 3 m', txt: 'Puissant et endurant pour les cours, quais et zones extérieures.', b: ['Capacité de 2 à 6 t', "Levée standard 3 m, options jusqu'à 6 m", 'Chariot 2 t (2 000 kg, levée 3 m) : 5 999 €'], prix: '2 t : 5 999 €', best: true, stock: 'Sur commande', u: ['lev'], e: ['th'] },
   { id: 'chtt', k: 0.95, name: 'Chariot tout-terrain', img: '/site/engins/img/c_ch_tt.webp', sz: 1.05, sub: '1,5 à 10 t · 4 roues motrices', txt: 'Pneus agraires et 4 roues motrices pour chantiers, scieries et exploitations.', b: ['Capacité de 1,5 à 10 t', 'Versions articulées ou rigides'], prix: 'Sur devis', stock: 'Sur commande', u: ['lev'], e: [] },
   { id: 'trp', k: 0.55, name: 'Transpalette électrique', img: '/site/engins/img/c_transpal.webp', sz: 0.8, sub: "Jusqu'à 3 000 kg", txt: 'Déplacer des palettes lourdes sans effort, sur quai, en magasin ou en entrepôt.', b: ["Jusqu'à 3 000 kg", 'Levée et traction électriques'], prix: 'Sur devis', stock: 'Sur commande', u: ['lev', 'tr'], e: ['el'] },
   { id: 'ger', k: 0.7, name: 'Gerbeur électrique', img: '/site/engins/img/c_gerbeur.webp', sz: 0.85, sub: 'Plusieurs hauteurs de levée', txt: 'Lever et stocker les palettes en hauteur dans les rayonnages.', b: ['Plusieurs hauteurs de levée selon modèle', 'Version accompagnant ou à plateforme'], prix: 'Sur devis', stock: 'Sur commande', u: ['lev'], e: ['el'] },
@@ -34,7 +34,7 @@ const CP = [
   { id: 'tan', k: 0.85, name: 'Rouleau tandem', img: '/site/engins/img/c_tandem.webp', sub: 'Autoporté', txt: 'Enrobés, voiries, parkings et plateformes.', b: ['Vibration sur un ou deux cylindres', 'Plusieurs gabarits selon le chantier'], prix: 'Sur devis', stock: 'Sur commande', u: ['comp'], e: [] },
   { id: 'nac', k: 0.82, name: 'Nacelle ciseaux', img: '/site/engins/img/c_nacelle.webp', sub: 'Électrique · automotrice', txt: 'Travail en hauteur en intérieur et sur sol plat.', b: ['Électrique, sans émission', 'Version automotrice ou sur chenilles'], prix: '24 999 €', best: true, stock: 'Sur commande', u: ['haut'], e: ['el'] },
 ];
-const CHARIOT_HERO = { id: 'chdi', t: '2 t', c: 'Chariot 2 t', name: 'Chariot élévateur 2 t', img: '/site/engins/img/c_ch_diesel.webp', sz: 0.95, l1: 'Capacité', v1: '2 000 kg', l2: 'Levée', v2: '3 m', l3: 'Usage', poste: 'cours et quais', mot: ['Diesel'], prix: '6 999 €', best: true, chariot: true };
+const CHARIOT_HERO = { id: 'chdi', t: '2 t', c: 'Chariot 2 t', name: 'Chariot élévateur 2 t', img: '/site/engins/img/c_ch_diesel.webp', sz: 0.95, l1: 'Capacité', v1: '2 000 kg', l2: 'Levée', v2: '3 m', l3: 'Usage', poste: 'cours et quais', mot: ['Diesel'], prix: '5 999 €', best: true, chariot: true };
 const HERO = [...MP, CHARIOT_HERO];
 const ALL = {};
 [...MP, ...HM, ...CH, ...CP].forEach((p) => { ALL[p.id] = p; });
@@ -52,7 +52,7 @@ const ARR = new Date('2027-01-31T12:00:00+01:00'); /* arrivage de janvier : date
 const STACK = [['Mini-pelle 1,5 t, moteur Kubota Stage V', '10 500 €'], ['3 godets au choix', '600 €'], ["Livraison et mise en route jusqu'à 150 km", '300 €'], ['+1 an de garantie sur châssis, flèche et balancier', 'Inclus'], ['Essai et prise en main devant vous', 'Inclus']];
 const GAR = [['Livrée en 7 jours', 'En stock, elle arrive en 7 jours ouvrés. Sinon, le 4e godet est offert.'], ['Essai ou rien', 'Démarrée devant vous. Si elle ne correspond pas à la fiche, vous refusez sans frais.'], ['Solde après contrôle', "Avec l'acompte, vous réglez le solde une fois la machine vérifiée."]];
 const FICHE = '/offres/';
-const FX = { mp1: 'mini-pelle-1t-koop', mp15: 'minipelle-compacte-1t5', chdi: 'pack-quai-pret', nac: 'pack-hauteur' };
+const FX = { mp1: 'mini-pelle-1t-koop', mp15: 'minipelle-compacte-1t5', chdi: 'pack-quai-pret', nac: 'pack-hauteur' }; const FXC = { ...FX, chdi: 'chariot-elevateur-2-tonnes' };
 const PACKS = [
   { id: 'chdi', n: 'Pack Quai prêt', m: 'Chariot élévateur 2 t', img: '/site/engins/img/c_ch_diesel.webp', k: 0.95, prix: '6 999 €', inc: ['Chariot diesel 2 000 kg, levée 3 m', 'Fourches montées', 'Mise en service et prise en main sur place'], cmp: "Le prix d'environ 45 jours de location d'un chariot 2 t*" },
   { id: 'nac', n: 'Pack Hauteur', m: 'Nacelle ciseaux électrique', img: '/site/engins/img/c_nacelle.webp', k: 0.85, prix: '24 999 €', inc: ['Nacelle ciseaux automotrice, sans émission', 'Mise en service et prise en main sur place', 'Transport chiffré sous 12 h'], cmp: 'Travail en hauteur en intérieur et sur sol plat' }
@@ -150,7 +150,7 @@ class App extends Component {
         <span class=${'badge' + (p.stock === 'En stock' ? ' in' : '')}>${p.stock}</span>${p.nouveau ? html`<span class="badge nv">Nouveau</span>` : null}</button>
       <div class="fl-t">${p.name}</div><div class="mono fl-s">${p.sub}</div>
       <div class="fl-p">${p.prix}</div>
-      <div class="fl-b"><button class="btn-o" onClick=${() => this.open(p.id)}>Voir</button>${FX[p.id] ? html`<a class="btn-o fl-dv fl-go" href=${FICHE + FX[p.id]}>Commander</a>` : html`<a class="btn-o fl-dv" href=${WA((p.stock === 'En stock' ? 'Bonjour, je souhaite réserver : ' : 'Bonjour, je souhaite un devis pour : ') + p.name + '.')} target="_blank" rel="noopener">${p.stock === 'En stock' && p.prix.includes('€') ? 'Réserver' : 'Devis'}</a>`}</div>
+      <div class="fl-b"><button class="btn-o" onClick=${() => this.open(p.id)}>Voir</button>${FXC[p.id] ? html`<a class="btn-o fl-dv fl-go" href=${FICHE + FXC[p.id]}>Commander</a>` : html`<a class="btn-o fl-dv" href=${WA((p.stock === 'En stock' ? 'Bonjour, je souhaite réserver : ' : 'Bonjour, je souhaite un devis pour : ') + p.name + '.')} target="_blank" rel="noopener">${p.stock === 'En stock' && p.prix.includes('€') ? 'Réserver' : 'Devis'}</a>`}</div>
       <button class=${'fl-cmp' + (on ? ' on' : '')} aria-pressed=${on} onClick=${() => this.toggle(p.id)}>${on ? '✓ Dans ma comparaison' : '+ Comparer'}</button>
     </div>`;
   }
@@ -202,7 +202,7 @@ class App extends Component {
     <div class="b">${m.best ? 'BEST-SELLER · PRIX NET' : hp.includes('€') ? 'EN STOCK · PRIX NET' : 'PRIX SUR DEVIS'}</div>
     <div class="price">${hp}</div>
     <div class="spec">${m.name}<br/>${m.l1} ${m.v1}<br/>${m.l2} ${m.v2}<br/>Moteur ${motName}<br/>${m.l3} ${m.poste}</div>
-    <div class="cta">${FX[m.id] && hp.includes('€') ? html`<a class="btn go" href=${FICHE + FX[m.id]}>Commander</a>` : html`<a class="btn wa" href=${waHero}>${hs === 'En stock' ? 'Réserver' : 'Devis en 12 h'}</a>`}<a class="btn call" href=${TEL}>Appeler</a></div>
+    <div class="cta">${FXC[m.id] && hp.includes('€') ? html`<a class="btn go" href=${FICHE + FXC[m.id]}>Commander</a>` : html`<a class="btn wa" href=${waHero}>${hs === 'En stock' ? 'Réserver' : 'Devis en 12 h'}</a>`}<a class="btn call" href=${TEL}>Appeler</a></div>
     <button class="cfg-t" aria-expanded=${String(s.cfg)} onClick=${() => this.setState({ cfg: !s.cfg })}><span>Personnaliser</span><em>${m.chariot ? 'Diesel · 2 000 kg' : motName + (s.eq.length + s.gd.length ? ' · +' + (s.eq.length + s.gd.length) : '')}</em><i>${s.cfg ? '−' : '+'}</i></button>
   </div>
   <aside class=${'cfg mono' + (s.cfg ? ' open' : '')} aria-hidden=${String(!s.cfg)}><div class="cfg-h"><b>Personnaliser votre machine</b><button class="cfg-x" aria-label="Fermer" onClick=${() => this.setState({ cfg: false })}>×</button></div>
@@ -307,7 +307,7 @@ ${hm.length ? html`<section id="manutention" class="sec dark">
       <tr><td class="k">Levée</td><td>Selon mât</td><td>3 m, options jusqu'à 6 m</td><td>Selon modèle</td></tr>
       <tr><td class="k">Énergie</td><td>Batterie plomb ou lithium</td><td>Diesel</td><td>Selon modèle</td></tr>
       <tr><td class="k">Versions</td><td>—</td><td>—</td><td>Articulées ou rigides</td></tr>
-      <tr><td class="k">Prix</td><td class="pr">Sur devis</td><td class="pr">2 t : 6 999 €</td><td class="pr">Sur devis</td></tr>
+      <tr><td class="k">Prix</td><td class="pr">Sur devis</td><td class="pr">2 t : 5 999 €</td><td class="pr">Sur devis</td></tr>
     </tbody></table></div>` : null}
   <div class="mono opt-l">À définir ensemble : hauteur de levée et mât · longueur de fourches · pneus pleins ou gonflables · tablier à déplacement latéral · positionneur de fourches</div>
 </section>` : null}
@@ -355,7 +355,7 @@ ${q ? html`<div class="modal" role="dialog" aria-modal="true" aria-label=${q.nam
       <div class="mt">${q.name}</div><div class="mono">${q.sub}</div><p>${q.txt}</p>
       ${q.b.map((x) => html`<div class="dl">${x}</div>`)}
       <div class="mp">${q.prix}</div>
-      <div class="cta">${FX[q.id] ? html`<a class="btn go" href=${FICHE + FX[q.id]}>Commander</a>` : html`<a class="btn wa" href=${WA((q.stock === 'En stock' ? 'Bonjour, je souhaite réserver : ' : 'Bonjour, je souhaite un devis pour : ') + q.name + '.')}>${q.stock === 'En stock' ? 'Réserver' : 'Devis en 12 h'}</a>`}<a class="btn call" href=${TEL}>Appeler</a><button class=${'btn-o' + (s.picks.includes(q.id) ? ' on' : '')} onClick=${() => this.toggle(q.id)}>${s.picks.includes(q.id) ? '✓ Sélectionnée' : '+ Sélection'}</button></div>
+      <div class="cta">${FXC[q.id] ? html`<a class="btn go" href=${FICHE + FXC[q.id]}>Commander</a>` : html`<a class="btn wa" href=${WA((q.stock === 'En stock' ? 'Bonjour, je souhaite réserver : ' : 'Bonjour, je souhaite un devis pour : ') + q.name + '.')}>${q.stock === 'En stock' ? 'Réserver' : 'Devis en 12 h'}</a>`}<a class="btn call" href=${TEL}>Appeler</a><button class=${'btn-o' + (s.picks.includes(q.id) ? ' on' : '')} onClick=${() => this.toggle(q.id)}>${s.picks.includes(q.id) ? '✓ Sélectionnée' : '+ Sélection'}</button></div>
     </div>
   </div></div>` : null}
 </div>`;
