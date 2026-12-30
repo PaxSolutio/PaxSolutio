@@ -32,10 +32,10 @@ export default function FichePaiement({ offres, initial, apercu }: { offres: (Fi
       if (e || ++n > 60) {
         window.clearInterval(t);
         if (e) setCible(e);
+        const w = window as unknown as { __pxFicheOffre?: number };
+        if (typeof w.__pxFicheOffre === "number") setO(w.__pxFicheOffre);
       }
     }, 100);
-    const w = window as unknown as { __pxFicheOffre?: number };
-    if (typeof w.__pxFicheOffre === "number") setO(w.__pxFicheOffre);
     const f = (e: Event) => setO((e as CustomEvent<{ o: number }>).detail.o);
     window.addEventListener("px-fiche", f);
     return () => {
