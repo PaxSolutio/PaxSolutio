@@ -21,6 +21,8 @@ import type {
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import FicheProduit, { versionDemandee } from "@/components/site/FicheProduit";
+import { FICHE_META, FICHE_ROUTES } from "@/content/site/fiches";
 
 import {
     createServerSupabaseClient,
@@ -68,7 +70,16 @@ export async function generateMetadata({
         await getOffer(slug);
 
     if (!offer) {
-        return {};
+        // Fiche du nouveau design pas encore créée dans l'admin : titre et description de la fiche.
+        const route = FICHE_ROUTES[slug];
+        const meta = route ? FICHE_META[route.id] : undefined;
+        if (!meta) return {};
+        return {
+            title: meta.nom,
+            description: `${meta.nom} : ${meta.sous}. Vendu et livré par PaxSolutio depuis Escaudain (Nord), devis en 12 heures.`,
+            alternates: { canonical: `/offres/${slug}` },
+            openGraph: { title: meta.nom, description: meta.sous, images: [{ url: meta.photo }] },
+        };
     }
 
     return {
@@ -112,12 +123,21 @@ export async function generateMetadata({
 
 export default async function OfferPage({
     params,
+    searchParams,
 }: {
     params: Promise<{
         slug: string;
     }>;
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
     const { slug } = await params;
+
+    // Fiche du nouveau design (maquette validée) avec le vrai paiement de l'admin.
+    const route = FICHE_ROUTES[slug];
+    if (route) {
+        const version = (await searchParams).version;
+        return <FicheProduit id={route.id} v={versionDemandee(route.id, Array.isArray(version) ? version[0] : version, route.v)} />;
+    }
 
     const offer =
         await getOffer(slug);
