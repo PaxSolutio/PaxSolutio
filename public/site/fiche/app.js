@@ -466,7 +466,10 @@ function route() {
   const L = window.__FICHES_PRIX;
   if (L && document.getElementById('grid')) {
     PRODUITS.forEach((p) => (L[p.id] || []).forEach((q, i) => { const o = p.offres[i]; if (!q || !o) return; if (q.p != null) o.p = q.p; if ('ac' in q) o.ac = q.ac; }));
-    offres(); return;
+    offres();
+    const mu = location.hash.match(/u=([\w-]+)/), bu = mu && document.querySelector('[data-f="' + mu[1] + '"]');
+    if (bu) { bu.click(); setTimeout(() => document.getElementById('v-offres').scrollIntoView(), 60); }
+    return;
   }
   const X = window.__FICHE || {}, p = PRODUITS.find((x) => x.id === X.id); if (!p) return;
   (X.prix || []).forEach((q, i) => { const o = p.offres[i]; if (!q || !o) return; if (q.p != null) o.p = q.p; if ('ac' in q) o.ac = q.ac; });
