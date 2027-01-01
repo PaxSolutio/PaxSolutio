@@ -153,7 +153,7 @@ const mc = (path) => () => {
 PAGES_MC.forEach((k) => { V[k.path.slice(1)] = mc(k.path); });
 
 /* ---------- navigation et formulaires ---------- */
-const VERS = { '': '/ressources', guides: '/ressources#guides', articles: '/ressources#articles', actualites: '/nouveautes', secteurs: '/secteurs', transport: '/logistique' };
+const VERS = { '': '/ressources', guides: '/guides', articles: '/ressources#articles', actualites: '/nouveautes', secteurs: '/secteurs', transport: '/logistique' };
 const SOUS = { guides: '/guides/', articles: '/ressources/', secteurs: '/secteurs/' };
 function liensReels(root) {
   root.querySelectorAll('a[href^="#"]').forEach((a) => {

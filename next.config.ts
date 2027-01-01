@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  /* Anciennes adresses du site : envoyées vers leur équivalent du nouveau site (redirection permanente, le référencement suit). */
+  async redirects() {
+    return [
+      { source: "/dropshipping", destination: "/sourcing", permanent: true },
+      { source: "/secteurs/equipements-professionnels", destination: "/engins", permanent: true },
+      { source: "/offres/pack-pret-a-creuser", destination: "/offres/minipelle-compacte-1t5?version=pack", permanent: true },
+    ];
+  },
   async headers() {
     const original = ["/api/admin/:path*", "/admin/:path*"].map(source => ({
       source,

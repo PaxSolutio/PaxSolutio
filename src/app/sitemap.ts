@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { industries } from "@/data/industries";
 import { resources } from "@/data/resources";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { FICHE_ROUTES } from "@/content/site/fiches";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://paxsolutio.com";
@@ -112,11 +113,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
     },
 
-    {
-      path: "/dropshipping",
-      priority: 0.8,
-      changeFrequency: "monthly" as const,
-    },
+    // Univers du nouveau site
+    { path: "/deux-roues", priority: 0.85, changeFrequency: "weekly" as const },
+    { path: "/innovations", priority: 0.85, changeFrequency: "weekly" as const },
+    { path: "/maisons", priority: 0.8, changeFrequency: "weekly" as const },
+    { path: "/amenagement", priority: 0.8, changeFrequency: "weekly" as const },
+    { path: "/equipements-sportifs", priority: 0.85, changeFrequency: "weekly" as const },
+    { path: "/liens", priority: 0.4, changeFrequency: "monthly" as const },
 
     {
       path: "/solutions",
@@ -267,9 +270,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Erreur génération sitemap offres :", error);
   }
 
+  /* Fiches du nouveau design pas encore créées dans l'admin (ex. Pack Quai prêt, maisons) : elles existent déjà sur le site. */
+  const dejaListees = new Set(offerPages.map((o) => o.url));
+  const fichesSite: MetadataRoute.Sitemap = Object.keys(FICHE_ROUTES)
+    .map((slug) => `${baseUrl}/offres/${slug}`)
+    .filter((url) => !dejaListees.has(url))
+    .map((url) => ({ url, changeFrequency: "weekly" as const, priority: 0.75 }));
+
   return [
     ...staticPages,
     ...offerPages,
+    ...fichesSite,
     ...industryPages,
     ...resourcePages,
     ...newsPages,
