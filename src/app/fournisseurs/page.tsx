@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
+import "@/styles/site/chine.css";
+import SitePage from "@/components/site/SitePage";
+import { PRE } from "@/content/site/chine";
 
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/Footer";
-
-import SuppliersHero from "@/components/suppliers/SuppliersHero";
-import SupplierSegments from "@/components/suppliers/SupplierSegments";
-import SupplierProcess from "@/components/suppliers/SupplierProcess";
-import SupplierProfilePreview from "@/components/suppliers/SupplierProfilePreview";
-import SupplierRequestForm from "@/components/suppliers/SupplierRequestForm";
-
-import ServiceBenefits from "@/components/services/ServiceBenefits";
-import ServiceCTA from "@/components/services/ServiceCTA";
-
+/* Page fournisseurs du nouveau design (pages Chine validées). Titre et description Google conservés. */
 export const metadata: Metadata = {
   title: "Recherche de Fournisseurs Chine & Fabricants",
   description:
@@ -29,56 +21,11 @@ export const metadata: Metadata = {
   },
 };
 
-const benefits = [
-  {
-    number: "01",
-    title: "Identifier les bons fabricants",
-    description:
-      "La recherche est réalisée selon votre produit, vos quantités, votre budget, vos exigences techniques et votre marché afin d'identifier des fournisseurs réellement adaptés au projet.",
-  },
-  {
-    number: "02",
-    title: "Comparer avant de choisir",
-    description:
-      "Prix, MOQ, délais de production, capacités, personnalisation, packaging et conditions commerciales peuvent être comparés avant toute sélection.",
-  },
-  {
-    number: "03",
-    title: "Vérifier et sécuriser la suite",
-    description:
-      "La recherche fournisseur peut être complétée par des échanges de qualification, une vérification du fabricant, des échantillons, un contrôle qualité et l'organisation logistique.",
-  },
-];
-
-export default function SuppliersPage() {
+export default function Page() {
   return (
-    <main>
-      <Header />
-
-      <SuppliersHero />
-
-      <ServiceBenefits
-        title="Trouver un fournisseur en Chine ne consiste pas seulement à comparer les prix."
-        intro="Le fabricant sélectionné doit pouvoir répondre à vos volumes, vos exigences qualité, vos délais, votre budget et vos besoins de personnalisation. PaxSolutio structure la recherche afin de comparer plusieurs critères avant de retenir un fournisseur."
-        benefits={benefits}
-      />
-
-      <SupplierSegments />
-
-      <SupplierProcess />
-
-      <SupplierProfilePreview />
-
-      <SupplierRequestForm />
-
-      <ServiceCTA
-        title="Vous recherchez un fabricant ou un fournisseur en Chine ?"
-        description="Envoyez-nous votre produit, vos photos ou liens de référence, les quantités envisagées, votre budget et vos exigences afin de lancer une recherche ciblée."
-        buttonLabel="Rechercher mes fournisseurs"
-        href="#supplier-request"
-      />
-
-      <Footer />
-    </main>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien co\u00fbte une recherche de fournisseurs ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L\u2019\u00e9tude d\u00e9marre d\u00e8s 49,99 \u20ac, selon la taille du projet. Si vous commandez, elle est d\u00e9duite de la commission de sourcing ; si aucune usine ne convient, elle est rembours\u00e9e.\"}}, {\"@type\": \"Question\", \"name\": \"En combien de temps recevez-vous des fournisseurs ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les r\u00e9sultats de l\u2019\u00e9tude arrivent sous 7 jours, avec une shortlist de fabricants compar\u00e9s sur vos crit\u00e8res.\"}}, {\"@type\": \"Question\", \"name\": \"Travaillez-vous avec des fabricants ou des revendeurs ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On cherche les fabricants qui produisent r\u00e9ellement votre produit, dans le bassin industriel concern\u00e9, et on \u00e9carte les interm\u00e9diaires quand ils n\u2019apportent rien.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un budget minimum ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui : 1 000 \u20ac de commande. En dessous, les frais de transport et de d\u00e9douanement p\u00e8sent trop lourd sur le prix unitaire.\"}}, {\"@type\": \"Question\", \"name\": \"Pouvez-vous aussi g\u00e9rer la suite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui : n\u00e9gociation, \u00e9chantillons, contr\u00f4le qualit\u00e9 et organisation du transport jusqu\u2019en France ou en Belgique.\"}}]}" }} />
+      <SitePage slug="chine" before={PRE["fournisseurs"]} scripts={[{ src: "/site/chine/app.js" }]} data={{ __VUE: "fournisseurs" }} />
+    </>
   );
 }

@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
+import "@/styles/site/solutions.css";
+import SitePage from "@/components/site/SitePage";
+import { PRE } from "@/content/site/solutions";
 
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/Footer";
-
-import SolutionsHero from "@/components/solutions/SolutionsHero";
-import SolutionsGrid from "@/components/solutions/SolutionsGrid";
-import IntegratedSolution from "@/components/solutions/IntegratedSolution";
-
-import ServiceCTA from "@/components/services/ServiceCTA";
-
+/* Page Solutions du nouveau design (piste Vitrine validée). Titre et description Google conservés. */
 export const metadata: Metadata = {
   title: "Solutions Sourcing, Import & Supply Chain",
   description:
@@ -26,25 +21,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function SolutionsPage() {
+export default function Page() {
   return (
-    <main>
-      <Header />
-
-      <SolutionsHero />
-
-      <SolutionsGrid />
-
-      <IntegratedSolution />
-
-      <ServiceCTA
-        title="Vous ne savez pas encore quelle solution correspond à votre projet ?"
-        description="Présentez-nous votre produit, votre objectif, votre marché ou les étapes déjà réalisées. Nous pourrons identifier les services utiles à votre opération sans vous imposer un parcours complet."
-        buttonLabel="Présenter mon projet"
-        href="/#project"
-      />
-
-      <Footer />
-    </main>
+    <>
+      <SitePage slug="solutions" before={PRE["solutions"]} scripts={[{ src: "/site/solutions/app.js" }]} data={{ __VUE: "solutions" }} />
+    </>
   );
 }

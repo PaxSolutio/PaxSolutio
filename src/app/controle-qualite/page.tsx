@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
+import "@/styles/site/chine.css";
+import SitePage from "@/components/site/SitePage";
+import { PRE } from "@/content/site/chine";
 
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/Footer";
-
-import QualityHero from "@/components/quality/QualityHero";
-import QualityServices from "@/components/quality/QualityServices";
-import QualityProcess from "@/components/quality/QualityProcess";
-import InspectionReport from "@/components/quality/InspectionReport";
-import InspectionRequestForm from "@/components/quality/InspectionRequestForm";
-
-import ServiceBenefits from "@/components/services/ServiceBenefits";
-import ServiceCTA from "@/components/services/ServiceCTA";
-
+/* Page controle-qualite du nouveau design (pages Chine validées). Titre et description Google conservés. */
 export const metadata: Metadata = {
   title: "Contrôle Qualité Chine & Audit Fournisseur",
   description:
@@ -29,56 +21,11 @@ export const metadata: Metadata = {
   },
 };
 
-const benefits = [
-  {
-    number: "01",
-    title: "Détecter les écarts avant expédition",
-    description:
-      "Une inspection réalisée avant l'envoi permet d'identifier certains défauts, différences ou non-conformités tant qu'une action corrective reste encore possible.",
-  },
-  {
-    number: "02",
-    title: "Décider avec des éléments concrets",
-    description:
-      "Photos, observations, quantités contrôlées et résultats d'inspection permettent d'évaluer plus précisément l'état de la commande avant validation.",
-  },
-  {
-    number: "03",
-    title: "Adapter le contrôle à votre produit",
-    description:
-      "Les points de contrôle peuvent être définis selon votre cahier des charges, votre produit, votre marché et les principaux risques identifiés.",
-  },
-];
-
-export default function QualityControlPage() {
+export default function Page() {
   return (
-    <main>
-      <Header />
-
-      <QualityHero />
-
-      <ServiceBenefits
-        title="Le contrôle qualité en Chine permet d'agir avant l'expédition."
-        intro="Une inspection ne supprime pas tous les risques liés à une production, mais elle permet de vérifier des critères définis avant que la marchandise ne quitte le fournisseur et de prendre une décision avec davantage d'informations."
-        benefits={benefits}
-      />
-
-      <QualityServices />
-
-      <QualityProcess />
-
-      <InspectionReport />
-
-      <InspectionRequestForm />
-
-      <ServiceCTA
-        title="Vous souhaitez contrôler une production avant son expédition ?"
-        description="Transmettez-nous les informations sur votre produit, votre fournisseur, votre commande et les critères à vérifier afin d'étudier l'organisation d'une inspection en Chine."
-        buttonLabel="Planifier une inspection"
-        href="#inspection-request"
-      />
-
-      <Footer />
-    </main>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quand faut-il faire une inspection ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avant une premi\u00e8re commande, on v\u00e9rifie le fournisseur ou on audite l\u2019usine. Pendant la production, on d\u00e9tecte les \u00e9carts t\u00f4t. Avant l\u2019exp\u00e9dition, on contr\u00f4le la marchandise termin\u00e9e.\"}}, {\"@type\": \"Question\", \"name\": \"Que contient le rapport ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les contr\u00f4les r\u00e9alis\u00e9s, les quantit\u00e9s v\u00e9rifi\u00e9es, des photos, les mesures et les \u00e9carts observ\u00e9s par rapport \u00e0 vos crit\u00e8res.\"}}, {\"@type\": \"Question\", \"name\": \"Qui d\u00e9finit les crit\u00e8res de contr\u00f4le ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vous, avec nous : on part de votre cahier des charges, du produit, du march\u00e9 vis\u00e9 et des principaux risques identifi\u00e9s.\"}}, {\"@type\": \"Question\", \"name\": \"Combien co\u00fbte un contr\u00f4le qualit\u00e9 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sur devis, selon le type de contr\u00f4le, la ville du fournisseur et la quantit\u00e9 \u00e0 v\u00e9rifier. R\u00e9ponse sous 12 h.\"}}]}" }} />
+      <SitePage slug="chine" before={PRE["controle"]} scripts={[{ src: "/site/chine/app.js" }]} data={{ __VUE: "controle" }} />
+    </>
   );
 }
