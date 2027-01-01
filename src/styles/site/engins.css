@@ -361,3 +361,5 @@ body{margin:0;background:var(--mid);color:var(--deep);font-family:"Inter Variabl
 .pg-site .dv-note a{color:inherit}
 .pg-site .dv-f .cta button.btn{border:0;cursor:pointer;font:inherit}
 .pg-site .dv-f .cta button[disabled]{opacity:.6;cursor:wait}
+/* Téléphone : le grand mot pâle de fond apparaît sans attendre (vitesse d’affichage mesurée par Google) */
+@media (max-width:760px){.pg-site .giant{transition:none!important}}

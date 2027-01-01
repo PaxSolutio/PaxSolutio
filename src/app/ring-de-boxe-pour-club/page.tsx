@@ -37,5 +37,18 @@ async function prixAdmin(): Promise<Record<string, number>> {
 
 export default async function Page() {
   const __MC_PRIX = await prixAdmin();
-  return <SitePage slug="ressources" before={PRE["ring-de-boxe-pour-club"]} scripts={[{ src: "/site/ressources/app.js" }]} data={{ __VUE: "ring-de-boxe-pour-club", __MC_PRIX }} />;
+  // Données pour Google, comme l'ancienne page : questions fréquentes (affichées sur la page) et fil d'Ariane
+  const structuredData = page ? [
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: page.faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: "https://paxsolutio.com" },
+      { "@type": "ListItem", position: 2, name: page.breadcrumb, item: `https://paxsolutio.com${page.path}` },
+    ] },
+  ] : null;
+  return (
+    <>
+      {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />}
+      <SitePage slug="ressources" before={PRE["ring-de-boxe-pour-club"]} scripts={[{ src: "/site/ressources/app.js" }]} data={{ __VUE: "ring-de-boxe-pour-club", __MC_PRIX }} />
+    </>
+  );
 }

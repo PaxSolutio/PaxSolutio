@@ -76,7 +76,7 @@ export async function generateMetadata({
         if (!meta) return {};
         return {
             title: meta.nom,
-            description: `${meta.nom} : ${meta.sous}. Vendu et livré par PaxSolutio depuis Escaudain (Nord), devis en 12 heures.`,
+            description: `${meta.nom} : ${meta.sous.replace(/\.\s*$/, "")}. Vendu et livré par PaxSolutio depuis Escaudain (Nord), devis en 12 heures.`,
             alternates: { canonical: `/offres/${slug}` },
             openGraph: { title: meta.nom, description: meta.sous, images: [{ url: meta.photo }] },
         };
