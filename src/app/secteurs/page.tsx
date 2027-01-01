@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import "@/styles/site/ressources.css";
+import SitePage from "@/components/site/SitePage";
+import { PRE } from "@/content/site/ressources";
 
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/Footer";
-
-import IndustriesHero from "@/components/industries/IndustriesHero";
-import IndustriesGrid from "@/components/industries/IndustriesGrid";
-import ServiceCTA from "@/components/services/ServiceCTA";
-
+/* Page secteurs du nouveau design (pages Ressources et information validées). Titre et description Google conservés. */
 export const metadata: Metadata = {
   title: "Sourcing par Secteur en Chine & Solutions d'Import",
   description:
@@ -24,23 +21,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function IndustriesPage() {
+export default function Page() {
   return (
-    <main>
-      <Header />
-
-      <IndustriesHero />
-
-      <IndustriesGrid />
-
-      <ServiceCTA
-        title="Votre produit ou votre secteur n'apparaît pas ici ?"
-        description="Présentez-nous votre besoin. Notre réseau de fournisseurs et nos méthodes de sourcing ne se limitent pas aux secteurs présentés sur cette page."
-        buttonLabel="Présenter mon projet"
-        href="/#project"
-      />
-
-      <Footer />
-    </main>
+    <>
+      <SitePage slug="ressources" before={PRE["secteurs"]} scripts={[{ src: "/site/ressources/app.js" }]} data={{ __VUE: "secteurs" }} />
+    </>
   );
 }

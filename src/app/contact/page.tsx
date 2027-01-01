@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
+import "@/styles/site/ressources.css";
+import SitePage from "@/components/site/SitePage";
+import { PRE } from "@/content/site/ressources";
 
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/Footer";
-
-import ContactHero from "@/components/contact/ContactHero";
-import ContactForm from "@/components/contact/ContactForm";
-
+/* Page contact du nouveau design (pages Ressources et information validées). Titre et description Google conservés. */
 export const metadata: Metadata = {
   title: "Contact | Projet de Sourcing & Import",
   description:
@@ -23,15 +21,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default function Page() {
   return (
-    <main>
-      <Header />
-
-      <ContactHero />
-      <ContactForm />
-
-      <Footer />
-    </main>
+    <>
+      <SitePage slug="ressources" before={PRE["contact"]} scripts={[{ src: "/site/ressources/app.js" }]} data={{ __VUE: "contact" }} />
+    </>
   );
 }

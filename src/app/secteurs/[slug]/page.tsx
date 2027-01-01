@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/Footer";
-
-import IndustryHero from "@/components/industries/IndustryHero";
-import IndustryDetails from "@/components/industries/IndustryDetails";
-import ServiceCTA from "@/components/services/ServiceCTA";
-
 import { industries } from "@/data/industries";
+import { notFound } from "next/navigation";
+import "@/styles/site/ressources.css";
+import SitePage from "@/components/site/SitePage";
+import { PRE } from "@/content/site/ressources";
+
+/* Page du nouveau design (pages Ressources validées). Adresses, titres et descriptions Google repris de l'ancienne page. */
 
 type Props = {
   params: Promise<{
     slug: string;
   }>;
 };
-
 export function generateStaticParams() {
   return industries.map((industry) => ({
     slug: industry.slug,
@@ -49,33 +45,9 @@ export async function generateMetadata({
   };
 }
 
-export default async function IndustryPage({
-  params,
-}: Props) {
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-
-  const industry = industries.find((item) => item.slug === slug);
-
-  if (!industry) {
-    notFound();
-  }
-
-  return (
-    <main>
-      <Header />
-
-      <IndustryHero industry={industry} />
-
-      <IndustryDetails industry={industry} />
-
-      <ServiceCTA
-        title={`Vous avez un projet dans le secteur ${industry.name} ?`}
-        description="Présentez-nous votre produit, les quantités envisagées, vos spécifications et votre marché cible. Nous pourrons étudier les étapes de sourcing, de contrôle et d'importation adaptées."
-        buttonLabel="Présenter mon projet"
-        href="/#project"
-      />
-
-      <Footer />
-    </main>
-  );
+  const key = "secteurs/" + slug;
+  if (!PRE[key]) notFound();
+  return <SitePage slug="ressources" before={PRE[key]} scripts={[{ src: "/site/ressources/app.js" }]} data={{ __VUE: key }} />;
 }

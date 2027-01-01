@@ -1,10 +1,13 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import "@/styles/site/ressources.css";
+import SitePage from "@/components/site/SitePage";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { appelContact, ariane, categorieActu, dateFr, esc } from "@/lib/site/ressources-html";
 
+/* Article d'actualité du nouveau design : contenu, titre et description Google lus dans l'admin (table news_posts), comme avant. */
 type PageProps = {
     params: Promise<{
         slug: string;
@@ -32,30 +35,7 @@ type NewsPost = {
     published_at: string | null;
 };
 
-function categoryLabel(category: string) {
-    switch (category) {
-        case "actualite":
-            return "Actualité";
-        case "reglementation":
-            return "Réglementation";
-        case "opportunite":
-            return "Opportunité";
-        case "terrain":
-            return "Terrain PaxSolutio";
-        default:
-            return category;
-    }
-}
 
-function formatDate(date: string | null) {
-    if (!date) return "";
-
-    return new Intl.DateTimeFormat("fr-FR", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-    }).format(new Date(date));
-}
 
 async function getPost(slug: string) {
     const supabase = createServerSupabaseClient();
@@ -129,16 +109,12 @@ export async function generateMetadata({
     };
 }
 
-export default async function NewsPostPage({
-    params,
-}: PageProps) {
+export default async function NewsPostPage({ params }: PageProps) {
     const { slug } = await params;
     const post = await getPost(slug);
-
     if (!post) {
         notFound();
     }
-
     const structuredData = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -146,317 +122,68 @@ export default async function NewsPostPage({
         description: post.seo_description || post.excerpt || undefined,
         datePublished: post.published_at || undefined,
         image: post.image_url || undefined,
-        author: {
-            "@type": "Organization",
-            name: "PaxSolutio",
-        },
-        publisher: {
-            "@type": "Organization",
-            name: "PaxSolutio",
-            url: "https://paxsolutio.com",
-        },
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": `https://paxsolutio.com/nouveautes/${post.slug}`,
-        },
+        author: { "@type": "Organization", name: "PaxSolutio" },
+        publisher: { "@type": "Organization", name: "PaxSolutio", url: "https://paxsolutio.com" },
+        mainEntityOfPage: { "@type": "WebPage", "@id": `https://paxsolutio.com/nouveautes/${post.slug}` },
     };
-
+    const haut =
+        ariane(["Actualités", "/nouveautes"], post.title) +
+        `<div class="w n hd" style="padding-bottom:0"><p class="k">${esc(categorieActu(post.category))}${post.published_at ? " · " + esc(dateFr(post.published_at)) : ""}</p>` +
+        `<h1 class="T" style="font-size:clamp(34px,4.4vw,56px);margin-top:10px">${esc(post.title)}</h1>` +
+        (post.excerpt ? `<div class="prose"><p style="font-size:19px;color:var(--mut)">${esc(post.excerpt)}</p></div>` : "") +
+        (post.image_url ? `<img src="${esc(post.image_url)}" alt="${esc(post.title)}" style="width:100%;border-radius:16px;margin-top:22px">` : "") +
+        "</div>";
+    const externe = (href?: string) => !!href && /^https?:/.test(href) && !/^https?:\/\/(www\.)?paxsolutio\.com/.test(href);
     return (
-        <main className="min-h-screen bg-[#f6f7f9] text-[#081426]">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(structuredData),
-                }}
-            />
-
-            <article>
-                {/* HEADER ARTICLE */}
-
-                <header className="relative overflow-hidden bg-[#071321] text-white">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.2),transparent_35%)]" />
-
-                    <div className="relative mx-auto max-w-4xl px-6 py-16 md:py-24">
-                        <Link
-                            href="/nouveautes"
-                            className="text-sm font-semibold text-blue-400 transition hover:text-blue-300"
+        <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+            <SitePage slug="ressources" before={haut} after="">
+                <article className="w n">
+                    <div className="prose">
+                        <ReactMarkdown
+                            remarkPlugins={[remarkGfm]}
+                            components={{
+                                a: ({ href, children }) => (
+                                    <a href={href} {...(externe(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}</a>
+                                ),
+                                img: ({ src, alt }) => (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img src={typeof src === "string" ? src : undefined} alt={alt || ""} loading="lazy" style={{ width: "100%", borderRadius: 14 }} />
+                                ),
+                            }}
                         >
-                            ← Toutes les nouveautés
-                        </Link>
-
-                        <div className="mt-10 text-sm font-semibold uppercase tracking-[0.16em] text-blue-400">
-                            {categoryLabel(post.category)}
-                        </div>
-
-                        <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-                            {post.title}
-                        </h1>
-
-                        {post.excerpt && (
-                            <p className="mt-7 max-w-3xl text-xl leading-8 text-slate-300">
-                                {post.excerpt}
-                            </p>
-                        )}
-
-                        {post.published_at && (
-                            <div className="mt-8 text-sm text-slate-500">
-                                Publié le {formatDate(post.published_at)}
-                            </div>
-                        )}
-                    </div>
-                </header>
-
-                {/* IMAGE */}
-
-                {post.image_url && (
-                    <section className="mx-auto max-w-6xl px-6 pt-14">
-                        <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl">
-                            <img
-                                src={post.image_url}
-                                alt={post.title}
-                                className="max-h-[720px] w-full object-cover"
-                            />
-                        </div>
-                    </section>
-                )}
-
-                {/* CONTENU */}
-
-                <section className="mx-auto grid max-w-6xl gap-14 px-6 py-16 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px]">
-                    <div className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-sm md:p-10">
-                        <div>
-                            <ReactMarkdown
-                                remarkPlugins={[
-                                    remarkGfm,
-                                ]}
-                                components={{
-                                    h2: ({
-                                        children,
-                                    }) => (
-                                        <h2 className="mb-5 mt-12 text-3xl font-semibold tracking-tight text-[#081426] first:mt-0 md:text-4xl">
-                                            {children}
-                                        </h2>
-                                    ),
-
-                                    h3: ({
-                                        children,
-                                    }) => (
-                                        <h3 className="mb-4 mt-9 text-2xl font-semibold text-[#081426]">
-                                            {children}
-                                        </h3>
-                                    ),
-
-                                    p: ({
-                                        children,
-                                    }) => (
-                                        <p className="my-5 text-[17px] leading-8 text-slate-700 md:text-lg">
-                                            {children}
-                                        </p>
-                                    ),
-
-                                    strong: ({
-                                        children,
-                                    }) => (
-                                        <strong className="font-semibold text-[#081426]">
-                                            {children}
-                                        </strong>
-                                    ),
-
-                                    ul: ({
-                                        children,
-                                    }) => (
-                                        <ul className="my-7 list-disc space-y-2 pl-6 text-[17px] leading-8 text-slate-700 md:text-lg">
-                                            {children}
-                                        </ul>
-                                    ),
-
-                                    ol: ({
-                                        children,
-                                    }) => (
-                                        <ol className="my-7 list-decimal space-y-2 pl-6 text-[17px] leading-8 text-slate-700 md:text-lg">
-                                            {children}
-                                        </ol>
-                                    ),
-
-                                    blockquote: ({
-                                        children,
-                                    }) => (
-                                        <blockquote className="my-10 rounded-r-xl border-l-4 border-[#0b5cff] bg-blue-50 px-6 py-5 text-lg italic leading-8 text-slate-700">
-                                            {children}
-                                        </blockquote>
-                                    ),
-
-                                    a: ({
-                                        children,
-                                        href,
-                                    }) => (
-                                        <a
-                                            href={href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="font-medium text-[#0b5cff] underline decoration-blue-200 underline-offset-4 transition hover:decoration-[#0b5cff]"
-                                        >
-                                            {children}
-                                        </a>
-                                    ),
-
-                                    img: ({
-                                        src,
-                                        alt,
-                                    }) => (
-                                        <figure className="my-12">
-                                            <img
-                                                src={src || ""}
-                                                alt={alt || ""}
-                                                className="max-h-[720px] w-full rounded-2xl object-cover shadow-sm"
-                                            />
-
-                                            {alt && (
-                                                <figcaption className="mt-3 text-center text-sm text-slate-500">
-                                                    {alt}
-                                                </figcaption>
-                                            )}
-                                        </figure>
-                                    ),
-
-                                    hr: () => (
-                                        <hr className="my-12 border-slate-200" />
-                                    ),
-                                }}
-                            >
-                                {post.content}
-                            </ReactMarkdown>
-                        </div>
-
+                            {post.content}
+                        </ReactMarkdown>
                         {post.video_url && (
-                            <div className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                                <div className="text-sm font-semibold uppercase tracking-[0.14em] text-[#0b5cff]">
-                                    Vidéo
-                                </div>
-
-                                <a
-                                    href={post.video_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="mt-3 inline-block break-all text-slate-700 underline underline-offset-4"
-                                >
-                                    Voir la vidéo
-                                </a>
+                            <p><a href={post.video_url} target="_blank" rel="noopener noreferrer">Voir la vidéo →</a></p>
+                        )}
+                        {(post.price_label || post.market_price_label || (post.cta_label && post.cta_href)) && (
+                            <div className="bx" style={{ marginTop: 28 }}>
+                                {post.market_price_label && <p>Prix du marché : <s>{post.market_price_label}</s></p>}
+                                {post.price_label && <p><b>{post.price_label}</b></p>}
+                                {post.cta_label && post.cta_href && (
+                                    <a className="b bl" href={post.cta_href} {...(externe(post.cta_href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{post.cta_label}</a>
+                                )}
                             </div>
                         )}
-
                         {post.source_urls?.length > 0 && (
-                            <section className="mt-14 border-t border-slate-200 pt-8">
-                                <h2 className="text-xl font-semibold">
-                                    Sources
-                                </h2>
-
-                                <div className="mt-5 space-y-3">
+                            <>
+                                <h2>Sources</h2>
+                                <ul>
                                     {post.source_urls.map((source) => (
-                                        <a
-                                            key={source}
-                                            href={source}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="block break-all text-sm font-medium text-[#0b5cff] hover:underline"
-                                        >
-                                            {source}
-                                        </a>
+                                        <li key={source}><a href={source} target="_blank" rel="noopener noreferrer">{source}</a></li>
                                     ))}
-                                </div>
-                            </section>
+                                </ul>
+                            </>
                         )}
-                    </div>
-
-                    {/* SIDEBAR */}
-
-                    <aside className="space-y-6">
-                        {(post.price_label ||
-                            post.market_price_label ||
-                            post.cta_label) && (
-                                <div className="sticky top-8 rounded-[1.5rem] border border-slate-200 bg-white p-7 shadow-sm">
-                                    <div className="text-sm font-semibold uppercase tracking-[0.14em] text-[#0b5cff]">
-                                        Opportunité
-                                    </div>
-
-                                    {post.market_price_label && (
-                                        <div className="mt-5 text-sm text-slate-500">
-                                            {post.market_price_label}
-                                        </div>
-                                    )}
-
-                                    {post.price_label && (
-                                        <div className="mt-2 text-3xl font-semibold">
-                                            {post.price_label}
-                                        </div>
-                                    )}
-
-                                    {post.cta_label && post.cta_href && (
-                                        <Link
-                                            href={post.cta_href}
-                                            className="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-[#0b5cff] px-5 py-3.5 font-semibold text-white transition hover:bg-[#084edc]"
-                                        >
-                                            {post.cta_label}
-                                        </Link>
-                                    )}
-
-                                    {post.cta_type === "payment" && (
-                                        <p className="mt-4 text-xs leading-5 text-slate-500">
-                                            Le paiement en ligne sera disponible prochainement.
-                                        </p>
-                                    )}
-                                </div>
-                            )}
-
                         {post.tags?.length > 0 && (
-                            <div className="rounded-[1.5rem] border border-slate-200 bg-white p-7 shadow-sm">
-                                <div className="text-sm font-semibold">
-                                    Thématiques
-                                </div>
-
-                                <div className="mt-4 flex flex-wrap gap-2">
-                                    {post.tags.map((tag) => (
-                                        <span
-                                            key={tag}
-                                            className="rounded-full bg-slate-100 px-3 py-1.5 text-xs text-slate-600"
-                                        >
-                                            {tag}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
+                            <div className="chips" style={{ marginTop: 22 }}>{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                         )}
-                    </aside>
-                </section>
-            </article>
-
-            {/* CTA FINAL */}
-
-            <section className="bg-[#071321] text-white">
-                <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-6 py-16 md:flex-row md:items-center">
-                    <div>
-                        <div className="text-sm font-semibold uppercase tracking-[0.14em] text-blue-400">
-                            Votre projet
-                        </div>
-
-                        <h2 className="mt-3 text-3xl font-semibold">
-                            Besoin de sourcer un produit ou un fournisseur ?
-                        </h2>
-
-                        <p className="mt-4 max-w-xl leading-7 text-slate-300">
-                            PaxSolutio vous accompagne de la recherche fournisseur jusqu’à la
-                            coordination logistique.
-                        </p>
                     </div>
-
-                    <Link
-                        href="/contact"
-                        className="inline-flex rounded-xl bg-white px-6 py-3.5 font-semibold text-[#081426] transition hover:bg-slate-100"
-                    >
-                        Démarrer un projet
-                    </Link>
-                </div>
-            </section>
-        </main>
+                </article>
+                <div style={{ height: 40 }} />
+                <div dangerouslySetInnerHTML={{ __html: appelContact("Un projet d’import ?", "Décrivez-le en deux minutes, réponse sous 12 heures.") }} />
+            </SitePage>
+        </>
     );
 }

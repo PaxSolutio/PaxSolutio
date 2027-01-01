@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Script from "next/script";
 import "@fontsource-variable/inter";
 import "@/styles/site/commun.css";
@@ -16,6 +17,7 @@ export default function SitePage({
   fonts = [],
   scrollTo,
   data,
+  children,
 }: {
   slug: string;
   before: string;
@@ -24,6 +26,8 @@ export default function SitePage({
   fonts?: string[];
   scrollTo?: string;
   data?: Record<string, unknown>;
+  /* contenu React placé après « before », avant le pied de page (ex. article d'actualité) */
+  children?: ReactNode;
 }) {
   return (
     <>
@@ -42,6 +46,7 @@ export default function SitePage({
       <div className={`pg-site pg-${slug}`}>
         <SiteHeader />
         <div dangerouslySetInnerHTML={{ __html: before }} />
+        {children}
         <SiteFooter />
         {after && <div dangerouslySetInnerHTML={{ __html: after }} />}
       </div>

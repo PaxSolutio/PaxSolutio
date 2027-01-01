@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
+import "@/styles/site/ressources.css";
+import SitePage from "@/components/site/SitePage";
+import { PRE } from "@/content/site/ressources";
 
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/Footer";
-
-import ResourcesHero from "@/components/resources/ResourcesHero";
-import FeaturedResources from "@/components/resources/FeaturedResources";
-import ResourcesGrid from "@/components/resources/ResourcesGrid";
-import ServiceCTA from "@/components/services/ServiceCTA";
-
+/* Page ressources du nouveau design (pages Ressources et information validées). Titre et description Google conservés. */
 export const metadata: Metadata = {
   title: "Guides Sourcing Chine, Import & Logistique",
 
@@ -26,25 +22,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ResourcesPage() {
+export default function Page() {
   return (
-    <main>
-      <Header />
-
-      <ResourcesHero />
-
-      <FeaturedResources />
-
-      <ResourcesGrid />
-
-      <ServiceCTA
-        title="Une question concernant votre propre import ?"
-        description="Les guides permettent de comprendre les principes essentiels, mais chaque produit, fournisseur et destination possède ses propres contraintes."
-        buttonLabel="Présenter mon projet"
-        href="/#project"
-      />
-
-      <Footer />
-    </main>
+    <>
+      <SitePage slug="ressources" before={PRE[""]} scripts={[{ src: "/site/ressources/app.js" }]} data={{ __VUE: "" }} />
+    </>
   );
 }

@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
+import "@/styles/site/ressources.css";
+import SitePage from "@/components/site/SitePage";
+import { PRE } from "@/content/site/ressources";
 
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/Footer";
-
-import AboutHero from "@/components/about/AboutHero";
-import AboutMission from "@/components/about/AboutMission";
-import PaxObf from "@/components/about/PaxObf";
-import ServiceCTA from "@/components/services/ServiceCTA";
-
+/* Page a-propos du nouveau design (pages Ressources et information validées). Titre et description Google conservés. */
 export const metadata: Metadata = {
   title: "À propos | Sourcing & Import International",
   description:
@@ -25,23 +21,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AboutPage() {
+export default function Page() {
   return (
-    <main>
-      <Header />
-
-      <AboutHero />
-      <AboutMission />
-      <PaxObf />
-
-      <ServiceCTA
-        title="Vous souhaitez nous présenter un projet ?"
-        description="Expliquez-nous votre besoin et les différentes étapes déjà engagées."
-        buttonLabel="Démarrer un projet"
-        href="/#project"
-      />
-
-      <Footer />
-    </main>
+    <>
+      <SitePage slug="ressources" before={PRE["a-propos"]} scripts={[{ src: "/site/ressources/app.js" }]} data={{ __VUE: "a-propos" }} />
+    </>
   );
 }
